@@ -948,65 +948,353 @@ def excel_chart_series(chart,records):
     return maps
 
 
-def write_excel_export(path,records):
-    """Single workbook: one sheet per dataset; all net FX variants share one sheet."""
-    from openpyxl import Workbook
-    from openpyxl.styles import Alignment,Font
-    wb=Workbook();wb.remove(wb.active);used=set();index=[];last_dates=[]
-    wb.properties.creator='BFRC';wb.properties.created=wb.properties.modified=datetime(2000,1,1)
-    def add_sheet(title,unit,columns,note='',full=''):
-        maps=[m for _,m in columns]
-        dates=sorted(set().union(*maps))
-        if not dates:return
-        ws=wb.create_sheet(excel_sheet_name(title,used))
-        ws.append(['Tarih']+[h for h,_ in columns])
-        for d in dates:ws.append([date.fromisoformat(d)]+[m.get(d) for m in maps])
-        for cell in ws[1]:
-            cell.font=Font(bold=True);cell.alignment=Alignment(wrap_text=True,vertical='center')
-        ws.row_dimensions[1].height=48;ws.freeze_panes='B2';ws.column_dimensions['A'].width=12
-        for n in range(len(columns)):
-            ws.column_dimensions[chr(66+n) if n<25 else 'AA'].width=26
-        for row in ws.iter_rows(min_row=2):
-            row[0].number_format='DD.MM.YYYY'
-            for cell in row[1:]:cell.number_format='#,##0.00'
-        last_dates.append(dates[-1])
-        index.append((ws.title,full or title,unit,date.fromisoformat(dates[0]),date.fromisoformat(dates[-1]),note))
-    fx_columns=[
+def fx_anchor_table(records,weekly):
+    """Weekly swap anchors exactly as daily_fx_records uses them: Q = weekly total - domestic swap."""
+    values={c:{r['date']:r['value'] for r in records[c]['observations'] if r['value'] is not None} for c in FX_RAW}
+    buy,sell=values[FX_RAW[4]],values[FX_RAW[5]]
+    domestic={d:sell[d]-buy[d] for d in buy.keys()&sell.keys()}
+    table=[]
+    for item in sorted(weekly,key=lambda r:r['date']):
+        d=item['date'];m=item.get('domestic',domestic.get(d))
+        if m is not None:
+            table.append({'date':d,'total':item['total'],'domestic':m,'q':item['total']-m,
+                'source':'Haftalık tablo; yurt içi swap: sabit referans' if 'domestic' in item
+                         else 'Haftalık tablo; yurt içi swap: günlük swap stoku'})
+    return table
+
+
+# Series BFRC derives from other EVDS series: inputs, Excel template, wording.
+EXCEL_DERIVED={
+    'BFRC.DAILY.NDV':(['TP.AB.A02','TP.AB.A10'],'{0}-{1}',None,
+        'Net dış varlıklar = A.1 Dış varlıklar − P.1 Toplam döviz yükümlülükleri'),
+    'BFRC.DAILY.NIV':(['TP.AB.A15','TP.AB.A02','TP.AB.A10'],'{0}-({1}-{2})',None,
+        'Net iç varlıklar = Merkez Bankası parası − net dış varlıklar'),
+    'BFRC.WEEKLY.NIR':(['TP.AB.N06','TP.DK.USD.A.YTL'],'{0}/(1000*{1})','{1}>0',
+        'Net uluslararası rezervler (bin TL) ÷ (1000 × USD alış kuru) = milyon ABD doları'),
+}
+SHEET_FX_CALC='Hesap - Net Döviz'
+SHEET_SWAP='Hesap - Haftalık Swap'
+SHEET_GOLD_CALC='Hesap - Net Altın'
+
+
+def excel_line_values(spec,records):
+    """Published {date: value} for one chart line (same transforms as the graph), or None."""
+    combined={}
+    for code in [spec['code']]+spec.get('alternates',[]):
+        if code not in records:continue
+        for d,v in transformed(records[code],spec):
+            if v is not None or d not in combined:combined[d]=v
+    points={d:v for d,v in combined.items() if v is not None}
+    return points or None
+
+
+def write_excel_export(path,records,calc=None):
+    """One workbook: published data sheets whose derived columns are live Excel formulas over raw
+    EVDS input columns, calculation sheets for net FX / net gold, and a 'Yöntem' sheet."""
+    import xlsxwriter
+    from xlsxwriter.utility import xl_rowcol_to_cell,xl_col_to_name
+    calc=calc or {}
+    EXCEL_FX_COLUMNS=[
         ('Swap hariç net döviz pozisyonu (Hazine dahil)',FX_LEVEL_CODE),
         ('Swap ve Hazine hariç net döviz pozisyonu','BFRC.NETFX.TREASURYEX'),
         ('Swap ve Hazine hariç net döviz pozisyonu, altın etkisi çıkarılmış',FX_EX_GOLD_LEVEL),
         ('Günlük değişim: swap hariç (Hazine dahil)',FX_CHANGE_CODE),
         ('Günlük değişim: swap ve Hazine hariç','BFRC.NETFX.TREASURYEX.CHANGE'),
         ('Günlük değişim: swap ve Hazine hariç, altın etkisi çıkarılmış',FX_EX_GOLD_CODE)]
-    gold_columns=[('Net altın varlığı',GOLD_LEVEL_CODE),('Günlük net altın değişimi',GOLD_ADJUSTED_CODE)]
-    fx=[(h,excel_series(records[c])) for h,c in fx_columns if c in records]
-    if fx:add_sheet('Net Döviz Pozisyonu','Milyon ABD doları',fx,
-        'Net dış varlıklar + swap düzeltmesi; Hazine dahil/hariç ve altın etkisi çıkarılmış sürümler yan yana.')
-    gold=[(h,excel_series(records[c])) for h,c in gold_columns if c in records]
-    if gold:add_sheet('Net Altın Varlığı','Milyon ABD doları',gold,
-        'Günlük değerlenmiş altın varlığı − altın pasifleri − altın swap stoku.')
+    EXCEL_GOLD_COLUMNS=[('Net altın varlığı',GOLD_LEVEL_CODE),('Günlük net altın değişimi',GOLD_ADJUSTED_CODE)]
+    buffer=io.BytesIO()
+    wb=xlsxwriter.Workbook(buffer,{'in_memory':True,'default_date_format':'dd.mm.yyyy'})
+    wb.set_properties({'author':'BFRC','created':datetime(2000,1,1)})
+    F=lambda **k:wb.add_format({'font_name':'Arial','font_size':10,**k})
+    f_text=F();f_bold=F(bold=True);f_title=F(bold=True,font_size=14)
+    f_head=F(bold=True,text_wrap=True,valign='vcenter',bg_color='#E8EEF3',border=1)
+    f_head_in=F(bold=True,text_wrap=True,valign='vcenter',bg_color='#FFF2CC',border=1)
+    f_date=F(num_format='dd.mm.yyyy');f_date_in=F(num_format='dd.mm.yyyy',font_color='#0000FF')
+    f_num=F(num_format='#,##0.00');f_in=F(num_format='#,##0.00',font_color='#0000FF')
+    f_wrap=F(text_wrap=True,valign='top');f_link=F(font_color='#0563C1',underline=1)
+    f_txt_in=F(font_color='#0000FF')
+    about=wb.add_worksheet('Hakkında');method=wb.add_worksheet('Yöntem')
+    used={'hakkında','yöntem',SHEET_FX_CALC.lower(),SHEET_SWAP.lower(),SHEET_GOLD_CALC.lower()}
+    index=[];last_dates=[];method_rows=[];sheet_info={}
+    q=lambda name:"'"+name+"'"
+    D=lambda s:date.fromisoformat(s)
+
+    def head(ws,labels,inputs=()):
+        for c,h in enumerate(labels):ws.write(0,c,h,f_head_in if c in inputs else f_head)
+        ws.set_row(0,62);ws.freeze_panes(1,1);ws.set_column(0,0,12)
+
+    def finish(ws,title,full,unit,dates,note):
+        index.append((ws.get_name(),full or title,unit,D(dates[0]),D(dates[-1]),note));last_dates.append(dates[-1])
+
+    def value_sheet(title,unit,columns,note='',full=''):
+        maps=[m for _,m in columns];dates=sorted(set().union(*maps))
+        if not dates:return None
+        ws=wb.add_worksheet(excel_sheet_name(title,used));head(ws,['Tarih']+[h for h,_ in columns])
+        ws.set_column(1,len(columns),26)
+        for r,d in enumerate(dates,1):
+            ws.write_datetime(r,0,D(d),f_date)
+            for c,m in enumerate(maps,1):
+                if d in m:ws.write_number(r,c,m[d],f_num)
+        finish(ws,title,full,unit,dates,note);sheet_info[title]=(ws.get_name(),len(dates)+1)
+        return ws
+
+    # ---- published net FX / net gold (values), then their calculation sheets ----
+    fx=[(h,c,excel_series(records[c])) for h,c in EXCEL_FX_COLUMNS if c in records]
+    fx_ws=None
+    if fx:
+        fx_ws=value_sheet('Net Döviz Pozisyonu','Milyon ABD doları',[(h,m) for h,_,m in fx],
+            'Yayınlanan seri (arşiv + günlük hesap). Hesaplama: "Hesap - Net Döviz" ve "Hesap - Haftalık Swap" sayfaları.')
+    fx_pub={c:(i+1,m) for i,(_,c,m) in enumerate(fx)}
+    fx_name,fx_rows=sheet_info.get('Net Döviz Pozisyonu',(None,0))
+    gold=[(h,c,excel_series(records[c])) for h,c in EXCEL_GOLD_COLUMNS if c in records]
+    gold_pub={c:(i+1,m) for i,(_,c,m) in enumerate(gold)}
+    if gold:
+        value_sheet('Net Altın Varlığı','Milyon ABD doları',[(h,m) for h,_,m in gold],
+            'Yayınlanan seri (arşiv + günlük hesap). Hesaplama: "Hesap - Net Altın" sayfası.')
+    gold_name,gold_rows=sheet_info.get('Net Altın Varlığı',(None,0))
+
+    def pub_lookup(sheet,rows,col,r):
+        rng=lambda c:f"{q(sheet)}!${xl_col_to_name(c)}$2:${xl_col_to_name(c)}${rows}"
+        return f'=IFERROR(INDEX({rng(col)},MATCH($A{r+1},{rng(0)},0)),"")'
+
+    # Gold calculation sheet
+    audit=[r for r in records.get(GOLD_ADJUSTED_CODE,{}).get('level_audit',[]) if r.get('net_gold_million_usd') is not None]
+    gold_calc_rows=0
+    if audit:
+        ws=wb.add_worksheet(SHEET_GOLD_CALC)
+        labels=['Tarih','Haftalık referans tarihi','Referans kaynağı','Altın miktarı (milyon ons)',
+                'Altın pasifleri miktarı (milyon ons, işaretli)','London AM fiyatı (USD/ons)','Altın swap stoku (milyon ABD doları)',
+                'Brüt altın (milyon ABD doları)','Altın pasifleri (milyon ABD doları, işaretli)','Net altın (milyon ABD doları)',
+                'Günlük net altın değişimi (milyon ABD doları)','Yayınlanan seri (Net Altın Varlığı sayfası)','Fark (hesap − yayın)']
+        head(ws,labels,inputs={1,2,3,4,5,6});ws.set_column(1,12,20);ws.set_column(2,2,26)
+        n=len(audit);gold_calc_rows=n+1;prev=None
+        pub=gold_pub.get(GOLD_LEVEL_CODE)
+        for i,a in enumerate(audit):
+            r=i+1;e=r+1
+            ws.write_datetime(r,0,D(a['date']),f_date);ws.write_datetime(r,1,D(a['weekly_gold_reference']),f_date_in)
+            ws.write_string(r,2,a['weekly_gold_reference_source'],f_txt_in)
+            for c,k in ((3,'gold_million_ounces'),(4,'passive_million_ounces'),(5,'gold_price_usd'),(6,'gold_swap_million_usd')):
+                ws.write_number(r,c,a[k],f_in)
+            ws.write_formula(r,7,f'=D{e}*F{e}',f_num,a['gross_gold_million_usd'])
+            ws.write_formula(r,8,f'=E{e}*F{e}',f_num,a['gold_liabilities_signed_million_usd'])
+            ws.write_formula(r,9,f'=H{e}+I{e}-G{e}',f_num,a['net_gold_million_usd'])
+            if prev is not None:
+                ws.write_formula(r,10,f'=J{e}-J{e-1}',f_num,a['net_gold_million_usd']-prev)
+            prev=a['net_gold_million_usd']
+            if pub and gold_name:
+                pv=pub[1].get(a['date'])
+                ws.write_formula(r,11,pub_lookup(gold_name,gold_rows,pub[0],r),f_num,'' if pv is None else pv)
+                ws.write_formula(r,12,f'=IF(L{e}="","",J{e}-L{e})',f_num,'' if pv is None else a['net_gold_million_usd']-pv)
+        finish(ws,'Hesap - Net Altın','Net altın hesabı (girdiler mavi, formüller siyah)','Milyon ABD doları',
+               [audit[0]['date'],audit[-1]['date']],'Net altın = ons × London AM + pasif ons × London AM − altın swap stoku.')
+
+    # Weekly swap anchors + daily net FX calculation
+    table=calc.get('fx_anchors');details=calc.get('fx_details')
+    if table and details and all(c in records for c in FX_RAW):
+        ws=wb.add_worksheet(SHEET_SWAP)
+        head(ws,['Tarih','TCMB haftalık tablo: toplam (milyon ABD doları)','Yurt içi swap: satım − alım (milyon ABD doları)',
+                 'Yabancı swap düzeltmesi Q (milyon ABD doları)','Kaynak'],inputs={1,2,4});ws.set_column(1,3,24);ws.set_column(4,4,48)
+        for i,a in enumerate(table):
+            r=i+1;e=r+1
+            ws.write_datetime(r,0,D(a['date']),f_date_in);ws.write_number(r,1,a['total'],f_in)
+            ws.write_number(r,2,a['domestic'],f_in);ws.write_formula(r,3,f'=B{e}-C{e}',f_num,a['q'])
+            ws.write_string(r,4,a['source'],f_txt_in)
+        finish(ws,SHEET_SWAP,'Haftalık swap düzeltmesi (çapa) tablosu','Milyon ABD doları',
+               [table[0]['date'],table[-1]['date']],'Q = haftalık toplam − yurt içi swap (satım − alım).')
+        sa,sq=(f"{q(SHEET_SWAP)}!${c}$2:${c}${len(table)+1}" for c in 'AD')
+        ws=wb.add_worksheet(SHEET_FX_CALC)
+        labels=['Tarih','A.1 Dış varlıklar (bin TL) [TP.AB.A02]','P.1 Toplam döviz yükümlülükleri (bin TL) [TP.AB.A10]',
+                'P.1ba Kamu ve diğer döviz mevduatı (bin TL) [TP.AB.A13]','USD alış kuru (TL) [TP.DK.USD.A.YTL]',
+                'Swap stok, alım yönlü (milyon ABD doları)','Swap stok, satım yönlü (milyon ABD doları)',
+                'Haftalık referans tarihi','Yabancı swap düzeltmesi Q (milyon ABD doları)',
+                'F: net dış varlıklar (milyon ABD doları)','H: Hazine ve kamu döviz mevduatı (milyon ABD doları)',
+                'R: toplam swap düzeltmesi = (satım − alım) + Q','T: swap ve Hazine hariç net döviz pozisyonu',
+                'U: swap hariç net döviz pozisyonu (Hazine dahil)','Net altın (milyon ABD doları)',
+                'V: T − net altın (altın etkisi çıkarılmış)','Günlük değişim: T','Günlük değişim: U','Günlük değişim: V',
+                'Yayınlanan U','Fark U','Yayınlanan T','Fark T']
+        head(ws,labels,inputs={1,2,3,4,5,6});ws.set_column(1,22,19)
+        raw={c:{r['date']:r['value'] for r in records[c]['observations'] if r['value'] is not None} for c in FX_RAW}
+        change_dates={r['date'] for r in records.get(FX_CHANGE_CODE,{}).get('observations',[])}
+        gold_net={a['date']:a['net_gold_million_usd'] for a in audit}
+        pubU=fx_pub.get(FX_LEVEL_CODE);pubT=fx_pub.get('BFRC.NETFX.TREASURYEX')
+        nrows=len(details);prev_v=None;prev_r=None
+        for i,dt in enumerate(details):
+            r=i+1;e=r+1;d=dt['date']
+            ws.write_datetime(r,0,D(d),f_date)
+            for c,code in enumerate(FX_RAW[:6],1):ws.write_number(r,c,raw[code][d],f_in)
+            ws.write_formula(r,7,f'=INDEX({sa},MATCH(A{e},{sa},1))',f_date,(D(dt['anchor_date'])-date(1899,12,30)).days)
+            ws.write_formula(r,8,f'=INDEX({sq},MATCH(A{e},{sa},1))',f_num,dt['Q'])
+            ws.write_formula(r,9,f'=(B{e}-C{e})/(1000*E{e})',f_num,dt['F'])
+            ws.write_formula(r,10,f'=D{e}/(1000*E{e})',f_num,dt['H'])
+            ws.write_formula(r,11,f'=(G{e}-F{e})+I{e}',f_num,dt['R'])
+            ws.write_formula(r,12,f'=J{e}+L{e}',f_num,dt['T'])
+            ws.write_formula(r,13,f'=M{e}+K{e}',f_num,dt['U'])
+            g=gold_net.get(d)
+            if gold_calc_rows:
+                gr=f"{q(SHEET_GOLD_CALC)}!$J$2:$J${gold_calc_rows}";ga=f"{q(SHEET_GOLD_CALC)}!$A$2:$A${gold_calc_rows}"
+                ws.write_formula(r,14,f'=IFERROR(INDEX({gr},MATCH(A{e},{ga},0)),"")',f_num,'' if g is None else g)
+                ws.write_formula(r,15,f'=IF(O{e}="","",M{e}-O{e})',f_num,'' if g is None else dt['T']-g)
+            if d in change_dates and i>0:
+                ws.write_formula(r,16,f'=M{e}-M{e-1}',f_num,dt['T']-details[i-1]['T'])
+                ws.write_formula(r,17,f'=N{e}-N{e-1}',f_num,dt['U']-details[i-1]['U'])
+            if g is not None:
+                v=dt['T']-g
+                if prev_v is not None:ws.write_formula(r,18,f'=P{e}-P{prev_r}',f_num,v-prev_v)
+                prev_v=v;prev_r=e
+            for col,pub,k in ((19,pubU,'U'),(21,pubT,'T')):
+                if pub and fx_name:
+                    pv=pub[1].get(d)
+                    ws.write_formula(r,col,pub_lookup(fx_name,fx_rows,pub[0],r),f_num,'' if pv is None else pv)
+                    mine='N' if k=='U' else 'M'
+                    ws.write_formula(r,col+1,f'=IF({xl_col_to_name(col)}{e}="","",{mine}{e}-{xl_col_to_name(col)}{e})',f_num,
+                                     '' if pv is None else dt[k]-pv)
+        finish(ws,SHEET_FX_CALC,'Günlük net döviz hesabı (girdiler mavi, formüller siyah)','Milyon ABD doları',
+               [details[0]['date'],details[-1]['date']],'F, H, R, T, U ve altın etkisi çıkarılmış sürüm; sağdaki sütunlar yayınlanan seriyle karşılaştırır.')
+
+    # ---- generic data sheets with formulas over raw input columns ----
     seen=set()
     for chart in CURATED_CHARTS:
         if chart['id'] in EXCEL_MERGED_CHARTS or chart.get('labour_snapshot'):continue
         key=tuple((s['code'],s.get('transform','level'),s.get('factor',1)) for s in chart['lines'])
         if key in seen:continue
-        maps=excel_chart_series(chart,records)
-        if maps is None:continue
+        pubs=[excel_line_values(s,records) for s in chart['lines']]
+        if any(p is None for p in pubs):continue
         seen.add(key)
-        add_sheet(EXCEL_SHEET_NAMES.get(chart['id'],chart['name']),chart['unit'],
-                  [(f"{s['label']} ({chart['unit']})",m) for s,m in zip(chart['lines'],maps)],full=chart['name'])
+        plans=[];raw_codes=[]
+        def need(code):
+            if code not in raw_codes:raw_codes.append(code)
+            return code
+        for s in chart['lines']:
+            code=s['code'];tr=s.get('transform','level');fac=s.get('factor',1)
+            if code in EXCEL_DERIVED:
+                ins=EXCEL_DERIVED[code][0]
+                if not all(c in records for c in ins):plans.append(('values',s));continue
+                plans.append(('derived',s,[need(c) for c in ins]))
+            elif tr!='level':
+                codes=[c for c in [code]+s.get('alternates',[]) if c in records]
+                plans.append((tr,s,[need(c) for c in codes]))
+            elif fac!=1:plans.append(('scale',s,[need(code)]))
+            else:plans.append(('values',s))
+        raw_maps={c:excel_series(records[c]) for c in raw_codes}
+        row_dates=set()
+        for p,pub in zip(plans,pubs):
+            if p[0]=='values':row_dates|=set(pub)
+            elif p[0]=='derived':row_dates|=set.intersection(*(set(raw_maps[c]) for c in p[2]))
+            else:row_dates|=set().union(*(set(raw_maps[c]) for c in p[2]))
+        dates=sorted(row_dates)
+        if not dates:continue
+        title=EXCEL_SHEET_NAMES.get(chart['id'],chart['name'])
+        ws=wb.add_worksheet(excel_sheet_name(title,used))
+        nout=len(plans);raw_col={c:nout+2+i for i,c in enumerate(raw_codes)}
+        out_heads=[f"{s['label']} ({chart['unit']})" for s in chart['lines']]
+        raw_heads=[f"Ham: {records[c].get('name') or c} [{c}] ({records[c].get('unit') or ''})" for c in raw_codes]
+        ws.write(0,0,'Tarih',f_head)
+        for i,h in enumerate(out_heads):ws.write(0,1+i,h,f_head)
+        for i,h in enumerate(raw_heads):ws.write(0,nout+2+i,h,f_head_in)
+        ws.set_row(0,62);ws.freeze_panes(1,1);ws.set_column(0,0,12);ws.set_column(1,nout,26)
+        ws.set_column(nout+1,nout+1,3);ws.set_column(nout+2,nout+1+len(raw_codes),30)
+        last=len(dates)+1
+        rng=lambda c:f"${xl_col_to_name(raw_col[c])}$2:${xl_col_to_name(raw_col[c])}${last}"
+        drng=f"$A$2:$A${last}"
+        for r,d in enumerate(dates,1):
+            e=r+1;ws.write_datetime(r,0,D(d),f_date)
+            for c in raw_codes:
+                if d in raw_maps[c]:ws.write_number(r,raw_col[c],raw_maps[c][d],f_in)
+        shown=[]
+        for i,(p,pub) in enumerate(zip(plans,pubs)):
+            s=p[1];fac=s.get('factor',1);fs='' if fac==1 else f'*{fac!r}'
+            col=1+i;kind=p[0];cell=lambda c,e:f"{xl_col_to_name(raw_col[c])}{e}"
+            def formula(e):
+                if kind=='scale':
+                    x=cell(p[2][0],e);return f'=IF(ISNUMBER({x}),{x}{fs},"")'
+                if kind=='derived':
+                    tpl,cond=EXCEL_DERIVED[s['code']][1:3]
+                    refs=[cell(c,e) for c in p[2]]
+                    ok=f"COUNT({','.join(refs)})={len(refs)}"
+                    if cond:ok=f"AND({ok},{cond.format(*refs)})"
+                    expr=tpl.format(*refs)
+                    return f'=IF({ok},({expr}){fs},"")' if fs else f'=IF({ok},{expr},"")'
+                if kind=='yoy':
+                    # Graph order: alternates overwrite the primary series wherever they have a value.
+                    parts=[f'IF(ISNUMBER({cell(c,e)}),100*({cell(c,e)}/INDEX({rng(c)},MATCH(EDATE($A{e},-12),{drng},0))-1){fs},NA())'
+                           for c in p[2]]
+                    out='""'
+                    for part in parts:out=f'IFERROR({part},{out})'
+                    return '='+out
+                x=cell(p[2][0],e);R=rng(p[2][0])
+                w=f'{R},{drng},">"&EDATE($A{e},-12),{drng},"<="&$A{e}'
+                return (f'=IF(AND(ISNUMBER({x}),COUNTIFS({drng},">"&EDATE($A{e},-12),{drng},"<="&$A{e},{R},"<>")=12),'
+                        f'SUMIFS({R},{drng},">"&EDATE($A{e},-12),{drng},"<="&$A{e}){fs},"")')
+            example=None
+            for r,d in enumerate(dates,1):
+                e=r+1
+                if kind=='values':
+                    if d in pub:ws.write_number(r,col,pub[d],f_in)
+                    continue
+                v=pub.get(d)
+                ws.write_formula(r,col,formula(e),f_num,'' if v is None else v)
+                if example is None and v is not None:example=formula(e)
+            shown.append(example)
+        full=chart['name']
+        finish(ws,title,full,chart['unit'],dates,'')
+        for i,(p,s) in enumerate(zip(plans,chart['lines'])):
+            kind=p[0];fac=s.get('factor',1);srcrec=records[s['code']] if s['code'] in records else {}
+            src=srcrec.get('source') or 'TCMB / EVDS'
+            if kind=='values':how='Ham EVDS değeri, dönüşüm yok.' if fac==1 else f'Hazır değer × {fac}.';ins=s['code']
+            elif kind=='scale':how=f'Ham değer × {fac} (birim dönüşümü: {records[s["code"]].get("unit","")} → {chart["unit"]}).';ins=s['code']
+            elif kind=='derived':how=EXCEL_DERIVED[s['code']][3]+(f'; × {fac} ile {chart["unit"]} birimine çevrilir.' if fac!=1 else '.');ins=', '.join(p[2])
+            elif kind=='yoy':how='Yıllık değişim = 100 × (bu ayın endeksi ÷ 12 ay önceki endeks − 1).'+(' Birden fazla seri varsa sonraki seri (TÜFE için 2025=100) öncelikli, önceki seri eksik dönemleri doldurur.' if len(p[2])>1 else '');ins=', '.join(p[2])
+            else:how=f'Son 12 ayın toplamı (12 ayın tamamı varsa) × {fac} ile {chart["unit"]} birimine çevrilir.';ins=', '.join(p[2])
+            method_rows.append((ws.get_name(),out_heads[i],chart['unit'],how,(shown[i] or '(ham değer)').replace('=','=',1),ins,src))
+
     if not index:raise DataError('Excel çıktısı için veri yok')
-    about=wb.create_sheet('Hakkında',0)
-    about.append(['BFRC veri seti']);about['A1'].font=Font(bold=True,size=14)
-    about.append(['Kaynak: TCMB / EVDS ve haftalık rezerv tablosu; hesaplama: BFRC. Son gözlem: '+
-                  date.fromisoformat(max(last_dates)).strftime('%d.%m.%Y')])
-    about.append([]);about.append(['Sayfa','Veri seti','Birim','İlk gözlem','Son gözlem','Not'])
-    for cell in about[4]:cell.font=Font(bold=True)
-    for row in index:
-        about.append(list(row));about.cell(about.max_row,4).number_format='DD.MM.YYYY'
-        about.cell(about.max_row,5).number_format='DD.MM.YYYY'
-    for col,width in zip('ABCDEF',(34,60,22,14,14,90)):about.column_dimensions[col].width=width
-    buffer=io.BytesIO();wb.save(buffer)
+
+    # ---- fixed methodology rows for the two big calculations ----
+    fixed=[]
+    if table and details:
+        fixed+=[
+         (SHEET_FX_CALC,'F: net dış varlıklar','Milyon ABD doları','(A.1 Dış varlıklar − P.1 Toplam döviz yükümlülükleri) ÷ (1000 × USD alış). Bilanço bin TL cinsindendir.','=(B2-C2)/(1000*E2)','TP.AB.A02, TP.AB.A10, TP.DK.USD.A.YTL','TCMB / EVDS'),
+         (SHEET_FX_CALC,'H: Hazine ve kamu döviz mevduatı','Milyon ABD doları','P.1ba ÷ (1000 × USD alış).','=D2/(1000*E2)','TP.AB.A13, TP.DK.USD.A.YTL','TCMB / EVDS'),
+         (SHEET_FX_CALC,'R: swap düzeltmesi','Milyon ABD doları','(Swap stok satım yönlü − alım yönlü) + Q. Q, en son haftalık çapadan taşınır (en çok 14 gün).','=(G2-F2)+I2','TP.SWAPTEKTAR.TOTALSTOK*, haftalık tablo','TCMB / EVDS'),
+         (SHEET_FX_CALC,'T: swap ve Hazine hariç net döviz','Milyon ABD doları','T = F + R.','=J2+L2','F, R','BFRC hesabı'),
+         (SHEET_FX_CALC,'U: swap hariç net döviz (Hazine dahil)','Milyon ABD doları','U = T + H.','=M2+K2','T, H','BFRC hesabı'),
+         (SHEET_FX_CALC,'V: altın etkisi çıkarılmış','Milyon ABD doları','V = T − net altın (Hesap - Net Altın sayfası).','=M2-O2','T, net altın','BFRC hesabı'),
+         (SHEET_SWAP,'Yabancı swap düzeltmesi Q','Milyon ABD doları','Q = TCMB haftalık tablosundaki toplam − yurt içi swap (satım − alım).','=B2-C2','Haftalık tablo, TP.SWAPTEKTAR.TOTALSTOK*','TCMB')]
+    if audit:
+        fixed+=[
+         (SHEET_GOLD_CALC,'Brüt altın','Milyon ABD doları','Haftalık referanstaki altın miktarı × günün London AM fiyatı.','=D2*F2','Haftalık altın miktarı, London AM','TCMB; Westmetall'),
+         (SHEET_GOLD_CALC,'Altın pasifleri','Milyon ABD doları','Pasif ons miktarı (referans günü: −(TP.BL0822+TP.BL132+TP.BL136+TP.BL089+TP.BL141) ÷ (1000 × USD alış) ÷ AM fiyatı) × günün AM fiyatı.','=E2*F2','TP.BL* serileri, London AM','TCMB / EVDS'),
+         (SHEET_GOLD_CALC,'Net altın','Milyon ABD doları',GOLD_ADJUSTMENT_METHOD+' Referans en çok 28 gün taşınır.','=H2+I2-G2','Brüt altın, pasifler, TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR','BFRC hesabı')]
+    # published sheets
+    pubrows=[]
+    if fx_ws is not None:
+        for (h,c,_),_i in zip(fx,range(len(fx))):
+            pubrows.append(('Net Döviz Pozisyonu',h,'Milyon ABD doları','Yayınlanan seri: arşiv (Excel çalışması) + yeni günler "Hesap - Net Döviz" mantığıyla.','(değer; hesap sayfasıyla karşılaştırılır)',c,'BFRC hesabı'))
+    for h,c,_ in gold:
+        pubrows.append(('Net Altın Varlığı',h,'Milyon ABD doları','Yayınlanan seri: arşiv + yeni günler "Hesap - Net Altın" mantığıyla.','(değer)',c,'BFRC hesabı'))
+    method_all=pubrows+fixed+method_rows
+
+    # ---- Hakkında ----
+    about.write(0,0,'BFRC veri seti',f_title)
+    about.write(1,0,'Kaynak: TCMB / EVDS, haftalık rezerv tablosu, London AM (Westmetall), Eurostat; hesaplama: BFRC. Son gözlem: '+
+                D(max(last_dates)).strftime('%d.%m.%Y'),f_text)
+    about.write(2,0,'Renk kodu: mavi = ham girdi (kaynaktan alınan değer), siyah = formül. Türetilmiş sütunlar canlı formüldür; girdiyi değiştirirseniz sonuç güncellenir.',f_text)
+    about.write(3,0,'Hesaplama ayrıntısı için "Yöntem" sayfasına bakın. Net döviz/altın serilerinde 03.11.2026\'ya kadar olan değerler BFRC Excel arşivinden gelir; '
+                'hesap sayfalarındaki API girdili yeniden hesap bu tarihten sonrası için yayınlanan seriyle birebir aynıdır, öncesinde "fark" sütunları arşivle farkı gösterir.',f_text)
+    for c,h in enumerate(['Sayfa','Veri seti','Birim','İlk gözlem','Son gözlem','Not']):about.write(5,c,h,f_head)
+    for i,row in enumerate(index,6):
+        about.write_url(i,0,f"internal:{q(row[0])}!A1",f_link,row[0])
+        about.write(i,1,row[1],f_text);about.write(i,2,row[2],f_text)
+        about.write_datetime(i,3,row[3],f_date);about.write_datetime(i,4,row[4],f_date);about.write(i,5,row[5] or '',f_text)
+    for col,width in zip(range(6),(34,60,22,14,14,90)):about.set_column(col,col,width)
+    # ---- Yöntem ----
+    for c,h in enumerate(['Sayfa','Sütun','Birim','Hesaplama','Excel formülü (ilk dolu satır)','Ham girdi serileri','Kaynak']):
+        method.write(0,c,h,f_head)
+    for i,row in enumerate(method_all,1):
+        for c,v in enumerate(row):method.write_string(i,c,str(v),f_wrap)
+    for col,width in zip(range(7),(30,44,18,70,70,36,28)):method.set_column(col,col,width)
+    method.freeze_panes(1,0)
+    wb.close()
     # Rewrite the zip with fixed timestamps so unchanged data gives identical bytes (no empty daily commits).
     source=zipfile.ZipFile(io.BytesIO(buffer.getvalue()));out=io.BytesIO()
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as target:
@@ -1075,7 +1363,7 @@ def build_curated(demo=False):
     apply_excel_gold_archive(records,today)
     attach_construction(records,previous,errors,today)
     output=ROOT/'dist';output.mkdir(exist_ok=True)
-    try:write_excel_export(output/EXCEL_EXPORT_NAME,records)
+    try:write_excel_export(output/EXCEL_EXPORT_NAME,records,EXCEL_CALC)
     except Exception as error:errors.append('Excel çıktısı: '+str(error))  # never block the site for the extra file
     count=write_curated(output,records,errors,stamp)
     if not count:raise DataError('Seçili göstergeler için grafik üretilemedi')
@@ -1203,6 +1491,9 @@ def fetch_weekly_liquidity(today):
         return parse_weekly_liquidity(download(client,urljoin(page,unescape(href))),today)
 
 
+EXCEL_CALC={}
+
+
 def daily_fx_records(records,weekly,now):
     if not all(c in records for c in FX_RAW):raise DataError('Günlük net döviz hesabının bazı girdileri eksik')
     values={c:{r['date']:r['value'] for r in records[c]['observations'] if r['value'] is not None} for c in FX_RAW}
@@ -1280,6 +1571,8 @@ def attach_daily_fx(records,cache,errors,now):
     try:
         derived,details=daily_fx_records(records,list(by_date.values()),now)
         records.update(derived)
+        EXCEL_CALC['fx_details']=details
+        EXCEL_CALC['fx_anchors']=fx_anchor_table(records,list(by_date.values()))
         cache['_fx_calculation_last']=details[-1]
         latest_input=max(r['date'] for r in records[FX_RAW[0]]['observations']
                          if r.get('value') is not None)

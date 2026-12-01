@@ -111,7 +111,7 @@ class DataTests(unittest.TestCase):
             build.write_excel_export(second, records)
             self.assertEqual(first.read_bytes(), second.read_bytes())
             book = openpyxl.load_workbook(first)
-            self.assertEqual(book.sheetnames, ["Hakkında", "Net Döviz Pozisyonu"])
+            self.assertEqual(book.sheetnames, ["Hakkında", "Yöntem", "Net Döviz Pozisyonu"])
             sheet = book["Net Döviz Pozisyonu"]
             headers = [c.value for c in sheet[1]]
             self.assertIn("Swap hariç net döviz pozisyonu (Hazine dahil)", headers)
@@ -120,6 +120,29 @@ class DataTests(unittest.TestCase):
             self.assertEqual(sheet.max_row, 3)
             self.assertEqual(sheet.cell(3, 2).value, 110.0)
             self.assertIsNone(sheet.cell(2, 4).value)
+
+    def test_excel_export_derived_columns_are_formulas_over_raw_inputs(self):
+        import openpyxl
+        def obs(*pairs):
+            return {"observations": [{"date": d, "value": v} for d, v in pairs], "unit": "x", "name": "n"}
+        months = [f"{y}-{m:02d}-01" for y in (2025, 2026) for m in range(1, 13)]
+        records = {"TP.GENENDEKS.T1": obs(*[(d, 100.0 + i) for i, d in enumerate(months)]),
+                   "TP.AB.A02": obs(("2026-01-02", 3000.0)), "TP.AB.A10": obs(("2026-01-02", 1000.0))}
+        charts = [{"id": "enf", "name": "Enf", "unit": "%", "lines": [build.line("TP.GENENDEKS.T1", "TUFE", 1, "yoy")]},
+                  {"id": "net-dis", "name": "NDV", "unit": "Milyar TL", "lines": [build.line("BFRC.DAILY.NDV", "NDV", 1e-6)]}]
+        records["BFRC.DAILY.NDV"] = obs(("2026-01-02", 2000.0))
+        with tempfile.TemporaryDirectory() as folder, patch.object(build, "CURATED_CHARTS", charts):
+            target = Path(folder) / "f.xlsx"
+            build.write_excel_export(target, records)
+            book = openpyxl.load_workbook(target)
+            enf = book["Enf"]
+            self.assertTrue(str(enf["B14"].value).startswith("=IFERROR("))
+            self.assertIn("EDATE", enf["B14"].value)
+            ndv = book["Net Dış Varlıklar (Günlük)"]
+            self.assertIn("-", ndv["B2"].value)
+            self.assertEqual(ndv["D2"].value, 3000.0)  # raw EVDS input kept as a value
+            how = [r[3].value for r in book["Yöntem"].iter_rows(min_row=2)]
+            self.assertTrue(any("Net dış varlıklar" in (h or "") for h in how))
 
     def test_excel_export_without_data_fails_instead_of_writing_empty_file(self):
         with tempfile.TemporaryDirectory() as folder:
