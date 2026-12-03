@@ -1203,7 +1203,25 @@ def fetch_weekly_liquidity(today):
         return parse_weekly_liquidity(download(client,urljoin(page,unescape(href))),today)
 
 
-def daily_fx_records(records,weekly,now):
+FX_ANCHOR_JUMP_LIMIT=4000.0  # million USD; weekly q normally moves by well under this
+
+
+def filter_anchor_jumps(anchors,limit=FX_ANCHOR_JUMP_LIMIT):
+    """Hold back a weekly swap anchor whose correction q jumps against the last accepted one.
+
+    q = weekly forward/other total - daily domestic swap stock. It is a slow-moving level, so a
+    one-week jump is far more likely a changed/misparsed weekly table than a real move. A jump is
+    accepted only once the next weekly anchor confirms it. Returns (kept, held)."""
+    kept=[];held=[]
+    for i,(d,q) in enumerate(anchors):
+        if not kept or abs(q-kept[-1][1])<=limit:kept.append((d,q));continue
+        confirmed=i+1<len(anchors) and abs(anchors[i+1][1]-q)<=limit
+        if confirmed:kept.append((d,q))
+        else:held.append((d,q,kept[-1][1]))
+    return kept,held
+
+
+def daily_fx_records(records,weekly,now,notes=None):
     if not all(c in records for c in FX_RAW):raise DataError('Günlük net döviz hesabının bazı girdileri eksik')
     values={c:{r['date']:r['value'] for r in records[c]['observations'] if r['value'] is not None} for c in FX_RAW}
     assets,liabilities,treasury,usd,buy,sell=[values[c] for c in FX_RAW]
@@ -1212,6 +1230,12 @@ def daily_fx_records(records,weekly,now):
     for item in sorted(weekly,key=lambda r:r['date']):
         d=item['date'];m=item.get('domestic',domestic.get(d))
         if m is not None:anchors.append((d,item['total']-m))
+    anchors,held=filter_anchor_jumps(anchors)
+    if notes is not None:
+        for d,q,previous in held:
+            notes.append(f'Haftalık swap çıpası {d} tarihinde önceki değerden {q-previous:+,.0f} milyon USD saptı '
+                         '(haftalık tablo biçimi değişmiş olabilir); sonraki haftalık tablo doğrulayana kadar '
+                         'önceki çıpa kullanıldı.')
     if not anchors:raise DataError('Yabancı swap düzeltmesi için ortak tarih yok')
     level=[];change=[];details=[];last_value=None;last_date=None;anchor_index=-1
     for d in sorted(assets):
@@ -1278,7 +1302,7 @@ def attach_daily_fx(records,cache,errors,now):
         {'date':r['date'],'value':r['gold_million_ounces']} for r in by_date.values()
         if isinstance(r.get('gold_million_ounces'),(int,float)) and r['gold_million_ounces']>0]}
     try:
-        derived,details=daily_fx_records(records,list(by_date.values()),now)
+        derived,details=daily_fx_records(records,list(by_date.values()),now,notes=errors)
         records.update(derived)
         cache['_fx_calculation_last']=details[-1]
         latest_input=max(r['date'] for r in records[FX_RAW[0]]['observations']
