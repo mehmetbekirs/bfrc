@@ -83,6 +83,16 @@ class DataTests(unittest.TestCase):
                 with self.assertRaises(build.DataError):
                     build.build()
 
+    def test_weekly_swap_anchor_jump_is_held_until_confirmed(self):
+        anchors=[("2026-11-13",-9000.0),("2026-11-20",-8800.0),("2026-11-27",-1500.0)]
+        kept,held=build.filter_anchor_jumps(anchors)
+        self.assertEqual([d for d,_ in kept],["2026-11-13","2026-11-20"])
+        self.assertEqual(held[0][0],"2026-11-27")
+        # A real level shift is accepted once the next weekly anchor confirms it.
+        kept,held=build.filter_anchor_jumps(anchors+[("2026-12-04",-1400.0)])
+        self.assertEqual([d for d,_ in kept][-2:],["2026-11-27","2026-12-04"])
+        self.assertEqual(held,[])
+
     def test_excel_sheet_names_are_short_clean_and_unique(self):
         used = set()
         title = "Özel Sektörün Yurt Dışından Sağladığı Uzun Vadeli Kredi Borcu"
