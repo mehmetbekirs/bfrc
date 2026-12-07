@@ -124,9 +124,9 @@ class DataTests(unittest.TestCase):
             self.assertEqual(book.sheetnames, ["Hakkında", "Net Döviz Pozisyonu"])
             sheet = book["Net Döviz Pozisyonu"]
             headers = [c.value for c in sheet[1]]
-            self.assertIn("Swap hariç net döviz pozisyonu (Hazine dahil)", headers)
-            self.assertIn("Swap ve Hazine hariç net döviz pozisyonu", headers)
-            self.assertIn("Swap ve Hazine hariç net döviz pozisyonu, altın etkisi çıkarılmış", headers)
+            self.assertIn("Swap hariç net döviz pozisyonu (Hazine Mevduatı dahil)", headers)
+            self.assertIn("Swap ve Hazine Mevduatı hariç net döviz pozisyonu", headers)
+            self.assertIn("Swap ve Hazine Mevduatı hariç net döviz pozisyonu, altın etkisi çıkarılmış", headers)
             self.assertEqual(sheet.max_row, 3)
             self.assertEqual(sheet.cell(3, 2).value, 110.0)
             self.assertIsNone(sheet.cell(2, 4).value)
