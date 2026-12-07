@@ -972,16 +972,16 @@ def write_excel_export(path,records):
         last_dates.append(dates[-1])
         index.append((ws.title,full or title,unit,date.fromisoformat(dates[0]),date.fromisoformat(dates[-1]),note))
     fx_columns=[
-        ('Swap hariç net döviz pozisyonu (Hazine dahil)',FX_LEVEL_CODE),
+        ('Swap hariç net döviz pozisyonu (Hazine Mevduatı dahil)',FX_LEVEL_CODE),
         ('Swap ve Hazine Mevduatı hariç net döviz pozisyonu','BFRC.NETFX.TREASURYEX'),
         ('Swap ve Hazine Mevduatı hariç net döviz pozisyonu, altın etkisi çıkarılmış',FX_EX_GOLD_LEVEL),
-        ('Günlük değişim: swap hariç (Hazine dahil)',FX_CHANGE_CODE),
+        ('Günlük değişim: swap hariç (Hazine Mevduatı dahil)',FX_CHANGE_CODE),
         ('Günlük değişim: swap ve Hazine Mevduatı hariç','BFRC.NETFX.TREASURYEX.CHANGE'),
         ('Günlük değişim: swap ve Hazine Mevduatı hariç, altın etkisi çıkarılmış',FX_EX_GOLD_CODE)]
     gold_columns=[('Net altın varlığı',GOLD_LEVEL_CODE),('Günlük net altın değişimi',GOLD_ADJUSTED_CODE)]
     fx=[(h,excel_series(records[c])) for h,c in fx_columns if c in records]
     if fx:add_sheet('Net Döviz Pozisyonu','Milyon ABD doları',fx,
-        'Net dış varlıklar + swap düzeltmesi; Hazine dahil/hariç ve altın etkisi çıkarılmış sürümler yan yana.')
+        'Net dış varlıklar + swap düzeltmesi; Hazine Mevduatı dahil/hariç ve altın etkisi çıkarılmış sürümler yan yana.')
     gold=[(h,excel_series(records[c])) for h,c in gold_columns if c in records]
     if gold:add_sheet('Net Altın Varlığı','Milyon ABD doları',gold,
         'Günlük değerlenmiş altın varlığı − altın pasifleri − altın swap stoku.')
@@ -1107,7 +1107,7 @@ CURATED_CHARTS[:0]=[
   'default_years':3,'area':True,'lines':[line(FX_LEVEL_CODE,'Swap hariç net döviz pozisyonu',.001,color='#432454')]},
  {'id':'netfx-degisim','name':'Swap ve Hazine Mevduatı Hariç Net Döviz Pozisyonu Günlük Değişimi',
   'title':'TCMB Swap ve Hazine Mevduatı Hariç Net Döviz Pozisyonu Günlük Değişimi','unit':'Milyon ABD doları',
-  'note':'Hazine hariç pozisyonun önceki iş gününe göre değişimi. Kur ve değerleme etkilerini içerir.',
+  'note':'Hazine Mevduatı hariç pozisyonun önceki iş gününe göre değişimi. Kur ve değerleme etkilerini içerir.',
   'default_years':.5,'daily_bars':True,'lines':[line('BFRC.NETFX.TREASURYEX.CHANGE','Günlük değişim',color='#432454')]}
 ]
 
@@ -1358,12 +1358,12 @@ CURATED_CHARTS.insert(0,{'id':'netfx-bilanco','name':'Net Uluslararası Rezervle
 CURATED_CHARTS.insert(2,{'id':'netfx-hazine-haric','name':'Swap ve Hazine Mevduatı Hariç Net Döviz Pozisyonu',
     'title':'TCMB Swap ve Hazine Mevduatı Hariç Net Döviz Pozisyonu','unit':'Milyar ABD doları',
     'area':True,'default_years':3,'note':'Hazine döviz mevduatı hariçtir. Geçmiş seri BFRC arşivinden; yeni günler API verilerinden hesaplanır.',
-    'lines':[line('BFRC.NETFX.TREASURYEX','Hazine ve swap hariç net döviz pozisyonu',.001,color='#432454')]})
+    'lines':[line('BFRC.NETFX.TREASURYEX','Hazine Mevduatı ve swap hariç net döviz pozisyonu',.001,color='#432454')]})
 CURATED_CHARTS.append({'id':'netfx-degisim-hazine-dahil',
     'name':'Swap Hariç Net Döviz Pozisyonu Günlük Değişimi',
     'title':'TCMB Swap Hariç Net Döviz Pozisyonu Günlük Değişimi',
     'unit':'Milyon ABD doları','daily_bars':True,'default_years':.5,
-    'note':'Hazine dahil pozisyonun önceki iş gününe göre değişimi. Kur ve değerleme etkilerini içerir.',
+    'note':'Hazine Mevduatı dahil pozisyonun önceki iş gününe göre değişimi. Kur ve değerleme etkilerini içerir.',
     'lines':[line(FX_CHANGE_CODE,'Günlük değişim',color='#432454')]})
 CURATED_CHARTS.sort(key=lambda c: {'netfx-hazine-haric':0,'netfx-degisim':1,'netfx-gunluk':2,'netfx-degisim-hazine-dahil':3,'netfx-bilanco':4}.get(c['id'],5))
 for chart in CURATED_CHARTS:
