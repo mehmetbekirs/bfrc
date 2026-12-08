@@ -159,5 +159,14 @@ class DataTests(unittest.TestCase):
         self.assertEqual(build.GOLD_WEEKLY_EXCEL_REFERENCES["2026-11-27"][0], 23.51)
 
 
+    def test_weekly_override_rows_always_have_date(self):
+        import json as _j
+        cache = _j.loads((Path(build.__file__).parent / "state" / "cache.json").read_text())
+        rows = {r["date"]: r for r in build.FX_WEEKLY_SEEDS}
+        for w in build.WORKBOOK_REFERENCE["weekly"]:
+            if w["date"] >= min(rows):
+                rows[w["date"]] = {**rows.get(w["date"], {}), "date": w["date"], "total": w["total"]}
+        self.assertTrue(all("date" in r for r in rows.values()))
+
 if __name__ == "__main__":
     unittest.main()

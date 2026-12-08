@@ -1301,7 +1301,7 @@ def attach_daily_fx(records,cache,errors,now):
     first_known=min(by_date) if by_date else ''
     for w in WORKBOOK_REFERENCE.get('weekly',[]):
         if w['date']<first_known:continue  # history before the seeds is covered by the archive rows
-        by_date[w['date']]={**by_date.get(w['date'],{}),'total':w['total'],
+        by_date[w['date']]={**by_date.get(w['date'],{}),'date':w['date'],'total':w['total'],
             'source':'Excel çalışma kitabı',
             **({'gold_million_ounces':w['gold_million_ounces']} if w.get('gold_million_ounces') else {})}
     records[NET_GOLD_ASSET]={'observations':[
