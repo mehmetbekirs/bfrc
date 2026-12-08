@@ -1298,6 +1298,12 @@ def attach_daily_fx(records,cache,errors,now):
                                  'date_parser_version':3,'rows':list(by_date.values())}
         except (DataError,ValueError,zipfile.BadZipFile,ET.ParseError) as error:
             errors.append('Haftalık swap düzeltmesi: '+str(error))
+    first_known=min(by_date) if by_date else ''
+    for w in WORKBOOK_REFERENCE.get('weekly',[]):
+        if w['date']<first_known:continue  # history before the seeds is covered by the archive rows
+        by_date[w['date']]={**by_date.get(w['date'],{}),'total':w['total'],
+            'source':'Excel çalışma kitabı',
+            **({'gold_million_ounces':w['gold_million_ounces']} if w.get('gold_million_ounces') else {})}
     records[NET_GOLD_ASSET]={'observations':[
         {'date':r['date'],'value':r['gold_million_ounces']} for r in by_date.values()
         if isinstance(r.get('gold_million_ounces'),(int,float)) and r['gold_million_ounces']>0]}
@@ -1491,6 +1497,14 @@ def fetch_lbma_am(today,client=None,*,year=None):
         if client is not None:return read(client)
         with session() as active:return read(active)
     except requests.RequestException:raise DataError(f'London AM {year or today.year}: kaynağa erişilemedi') from None
+
+# The Excel workbook is the source of truth. tools/import_workbook.py turns it into
+# excel/workbook_reference.json; its weekly inputs always override parsed TCMB/EVDS values.
+WORKBOOK_REFERENCE_PATH=ROOT/'excel'/'workbook_reference.json'
+def load_workbook_reference():
+    try:return json.loads(WORKBOOK_REFERENCE_PATH.read_text(encoding='utf-8'))
+    except (OSError,ValueError):return {'rows':[],'weekly':[]}
+WORKBOOK_REFERENCE=load_workbook_reference()
 
 # Weekly ounces and signed liabilities (million USD), keyed by reference date.
 GOLD_WEEKLY_EXCEL_REFERENCES={
@@ -1740,6 +1754,9 @@ GOLD_WEEKLY_EXCEL_REFERENCES={
     '2026-10-16': (25.574, -43268.12736500203),
     '2026-10-23': (25.616, -41922.69630078836),
 }
+for _w in WORKBOOK_REFERENCE.get('weekly',[]):
+    if _w.get('gold_million_ounces') and _w.get('gold_liability_million_usd') is not None:
+        GOLD_WEEKLY_EXCEL_REFERENCES[_w['date']]=(_w['gold_million_ounces'],_w['gold_liability_million_usd'])
 
 def gold_adjustment_records(records,prices,today):
     def points(code):
@@ -1757,13 +1774,13 @@ def gold_adjustment_records(records,prices,today):
     anchors=[]
     for d in sorted(gold_stock.keys() | reference_inputs.keys()):
         if d not in am:continue
-        if d in gold_stock and usd.get(d,0)>0 and all(d in m and m[d]>=0 for m in liabilities):
+        if d in reference_inputs:
+            ounces,passive_usd=reference_inputs[d]
+            reference_source='Excel haftalık referans'
+        elif d in gold_stock and usd.get(d,0)>0 and all(d in m and m[d]>=0 for m in liabilities):
             ounces=gold_stock[d]
             passive_usd=-sum(m[d] for m in liabilities)/(1000*usd[d])
             reference_source='TCMB / EVDS'
-        elif d in reference_inputs:
-            ounces,passive_usd=reference_inputs[d]
-            reference_source='Excel haftalık referans'
         else:continue
         anchors.append((date.fromisoformat(d),d,ounces,passive_usd/am[d],reference_source))
     output=[];audit=[];level_audit=[];previous=None
@@ -3066,7 +3083,7 @@ EXCEL_GOLD_ARCHIVE=(
 )
 
 def apply_excel_gold_archive(records,today):
-    rows=json.loads(zlib.decompress(base64.b85decode(EXCEL_GOLD_ARCHIVE)))
+    rows=WORKBOOK_REFERENCE.get('rows') or json.loads(zlib.decompress(base64.b85decode(EXCEL_GOLD_ARCHIVE)))
     cutoff=rows[-1][0]
     specs=(
         ('BFRC.NETFX.TREASURYEX','Swap ve Hazine Mevduatı Hariç Net Döviz Pozisyonu'),
