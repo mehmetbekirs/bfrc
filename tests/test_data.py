@@ -138,6 +138,26 @@ class DataTests(unittest.TestCase):
                 build.write_excel_export(target, {})
             self.assertFalse(target.exists())
 
+    def test_workbook_reference_drives_archive(self):
+        ref = build.WORKBOOK_REFERENCE
+        self.assertTrue(ref["rows"], "excel/workbook_reference.json eksik: tools/import_workbook.py çalıştırın")
+        by = {r[0]: r for r in ref["rows"]}
+        # 07.12.2026 çalışma kitabındaki değerler (P, AE, Sheet3!G, AG)
+        last = by["2026-12-07"]
+        self.assertAlmostEqual(last[1], -4094.7383857869063, places=3)
+        self.assertAlmostEqual(last[3], 50610.15802602125, places=3)
+        self.assertAlmostEqual(last[6], -279.56557523447555, places=3)
+        records = {}
+        build.apply_excel_gold_archive(records, date(2026, 12, 8))
+        gold = {r["date"]: r["value"] for r in records[build.GOLD_LEVEL_CODE]["observations"]}
+        self.assertAlmostEqual(gold["2026-10-30"], 59338.15410543911, places=3)  # Excel revizyonu
+        self.assertAlmostEqual(gold["2026-12-07"], 50610.15802602125, places=3)
+
+    def test_workbook_weekly_inputs_override_parsed_values(self):
+        weekly = {w["date"]: w for w in build.WORKBOOK_REFERENCE["weekly"]}
+        self.assertEqual(weekly["2026-11-27"]["total"], -29066 + 1846)
+        self.assertEqual(build.GOLD_WEEKLY_EXCEL_REFERENCES["2026-11-27"][0], 23.51)
+
 
 if __name__ == "__main__":
     unittest.main()
