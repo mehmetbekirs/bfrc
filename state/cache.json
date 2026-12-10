@@ -35455,6 +35455,10 @@
         {
           "date": "2026-11-27",
           "value": 1371396618.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 1689606109.0
         }
       ],
       "periods": {
@@ -35870,9 +35874,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:19+03:00"
+      "fetched_at": "2026-12-11T01:37:08+03:00"
     },
     "TP.AB.N07": {
       "id": "TP.AB.N07",
@@ -88629,6 +88634,10 @@
         {
           "date": "2026-12-08",
           "value": 7545641599.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 7627901197.0
         }
       ],
       "periods": {
@@ -90702,9 +90711,10 @@
         "2026-12-03": "03-12-2026",
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
-        "2026-12-08": "08-12-2026"
+        "2026-12-08": "08-12-2026",
+        "2026-12-09": "09-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:15+03:00"
+      "fetched_at": "2026-12-11T01:37:05+03:00"
     },
     "TP.AB.A03": {
       "id": "TP.AB.A03",
@@ -187695,6 +187705,10 @@
         {
           "date": "2026-12-08",
           "value": 5950609051.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 5977881397.0
         }
       ],
       "periods": {
@@ -189768,9 +189782,10 @@
         "2026-12-03": "03-12-2026",
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
-        "2026-12-08": "08-12-2026"
+        "2026-12-08": "08-12-2026",
+        "2026-12-09": "09-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:15+03:00"
+      "fetched_at": "2026-12-11T01:37:05+03:00"
     },
     "TP.AB.A11": {
       "id": "TP.AB.A11",
@@ -217524,6 +217539,10 @@
         {
           "date": "2026-12-08",
           "value": 384750040.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 382753197.0
         }
       ],
       "periods": {
@@ -219597,9 +219616,10 @@
         "2026-12-03": "03-12-2026",
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
-        "2026-12-08": "08-12-2026"
+        "2026-12-08": "08-12-2026",
+        "2026-12-09": "09-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:15+03:00"
+      "fetched_at": "2026-12-11T01:37:05+03:00"
     },
     "TP.AB.A14": {
       "id": "TP.AB.A14",
@@ -237462,6 +237482,10 @@
         {
           "date": "2026-12-08",
           "value": 6022480236.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 6074541221.0
         }
       ],
       "periods": {
@@ -239535,9 +239559,10 @@
         "2026-12-03": "03-12-2026",
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
-        "2026-12-08": "08-12-2026"
+        "2026-12-08": "08-12-2026",
+        "2026-12-09": "09-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:15+03:00"
+      "fetched_at": "2026-12-11T01:37:05+03:00"
     },
     "TP.AB.A16": {
       "id": "TP.AB.A16",
@@ -350002,6 +350027,10 @@
         {
           "date": "2026-11-27",
           "value": 86331.6695923
+        },
+        {
+          "date": "2026-12-04",
+          "value": 85795.9716578
         }
       ],
       "periods": {
@@ -350417,9 +350446,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:51+03:00"
+      "fetched_at": "2026-12-11T01:36:41+03:00"
     },
     "TP.AB.C2": {
       "id": "TP.AB.C2",
@@ -352083,6 +352113,10 @@
         {
           "date": "2026-11-27",
           "value": 50325.4363606
+        },
+        {
+          "date": "2026-12-04",
+          "value": 54453.1078325
         }
       ],
       "periods": {
@@ -352498,9 +352532,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:51+03:00"
+      "fetched_at": "2026-12-11T01:36:41+03:00"
     },
     "TP.AB.TOPLAM": {
       "id": "TP.AB.TOPLAM",
@@ -354164,6 +354199,10 @@
         {
           "date": "2026-11-27",
           "value": 136657.105953
+        },
+        {
+          "date": "2026-12-04",
+          "value": 140249.0794903
         }
       ],
       "periods": {
@@ -354579,9 +354618,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:51+03:00"
+      "fetched_at": "2026-12-11T01:36:41+03:00"
     },
     "TP.HPBITABLO1.3": {
       "id": "TP.HPBITABLO1.3",
@@ -369552,11 +369592,15 @@
         },
         {
           "date": "2026-11-20",
-          "value": 11036041550.266047
+          "value": 11036078421.538195
         },
         {
           "date": "2026-11-27",
-          "value": 11155245412.36533
+          "value": 11155583436.911123
+        },
+        {
+          "date": "2026-12-04",
+          "value": 11018627287.974478
         }
       ],
       "periods": {
@@ -369972,9 +370016,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:57+03:00"
+      "fetched_at": "2026-12-11T01:36:48+03:00"
     },
     "TP.HPBITABLO1.13": {
       "id": "TP.HPBITABLO1.13",
@@ -375199,7 +375244,11 @@
         },
         {
           "date": "2026-11-27",
-          "value": 15020075189.0
+          "value": 15017775189.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 14938568254.0
         }
       ],
       "periods": {
@@ -375615,9 +375664,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:57+03:00"
+      "fetched_at": "2026-12-11T01:36:48+03:00"
     },
     "TP.HPBITABLO1.16": {
       "id": "TP.HPBITABLO1.16",
@@ -380838,11 +380888,15 @@
         },
         {
           "date": "2026-11-20",
-          "value": 3661628536.532133
+          "value": 3661636466.1806283
         },
         {
           "date": "2026-11-27",
-          "value": 3703824361.2552085
+          "value": 3703832442.448131
+        },
+        {
+          "date": "2026-12-04",
+          "value": 3702805318.761049
         }
       ],
       "periods": {
@@ -381258,9 +381312,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:57+03:00"
+      "fetched_at": "2026-12-11T01:36:48+03:00"
     },
     "TP.HPBITABLO1.11": {
       "id": "TP.HPBITABLO1.11",
@@ -382919,11 +382974,15 @@
         },
         {
           "date": "2026-11-20",
-          "value": 29777892358.79818
+          "value": 29777937159.718822
         },
         {
           "date": "2026-11-27",
-          "value": 29879144962.62054
+          "value": 29877191068.359253
+        },
+        {
+          "date": "2026-12-04",
+          "value": 29660000860.735527
         }
       ],
       "periods": {
@@ -383339,9 +383398,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:57+03:00"
+      "fetched_at": "2026-12-11T01:36:48+03:00"
     },
     "TP.HPBITABLO1.19": {
       "id": "TP.HPBITABLO1.19",
@@ -390343,11 +390403,15 @@
         },
         {
           "date": "2026-11-20",
-          "value": 32966784966.77406
+          "value": 32966829767.694702
         },
         {
           "date": "2026-11-27",
-          "value": 32992719740.977688
+          "value": 32990765846.716404
+        },
+        {
+          "date": "2026-12-04",
+          "value": 32848042359.22735
         }
       ],
       "periods": {
@@ -390763,9 +390827,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:39:57+03:00"
+      "fetched_at": "2026-12-11T01:36:48+03:00"
     },
     "TP.DK.AED.A.YTL": {
       "id": "TP.DK.AED.A.YTL",
@@ -970977,6 +971042,10 @@
         {
           "date": "2026-12-10",
           "value": 50.9776
+        },
+        {
+          "date": "2026-12-11",
+          "value": 51.0035
         }
       ],
       "periods": {
@@ -973880,9 +973949,10 @@
         "2026-12-07": "07-12-2026",
         "2026-12-08": "08-12-2026",
         "2026-12-09": "09-12-2026",
-        "2026-12-10": "10-12-2026"
+        "2026-12-10": "10-12-2026",
+        "2026-12-11": "11-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:14+03:00"
+      "fetched_at": "2026-12-11T01:37:05+03:00"
     },
     "TP.DK.USD.S.YTL": {
       "id": "TP.DK.USD.S.YTL",
@@ -1102761,7 +1102831,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:39:54+03:00"
+      "fetched_at": "2026-12-11T01:36:45+03:00"
     },
     "TP.TUKFIY2025.01": {
       "id": "TP.TUKFIY2025.01",
@@ -1245164,7 +1245234,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:40:10+03:00"
+      "fetched_at": "2026-12-11T01:36:59+03:00"
     },
     "TP.RK.T1.Y": {
       "id": "TP.RK.T1.Y",
@@ -1245655,7 +1245725,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:40:05+03:00"
+      "fetched_at": "2026-12-11T01:36:57+03:00"
     },
     "TP.RK.T2.Y": {
       "id": "TP.RK.T2.Y",
@@ -1412098,7 +1412168,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:39:52+03:00"
+      "fetched_at": "2026-12-11T01:36:42+03:00"
     },
     "TP.FHGE.S01": {
       "id": "TP.FHGE.S01",
@@ -1412589,7 +1412659,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:39:52+03:00"
+      "fetched_at": "2026-12-11T01:36:43+03:00"
     },
     "TP.GY1.N2": {
       "id": "TP.GY1.N2",
@@ -1413080,7 +1413150,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:39:54+03:00"
+      "fetched_at": "2026-12-11T01:36:45+03:00"
     },
     "TP.GY1.N2.MA": {
       "id": "TP.GY1.N2.MA",
@@ -1413571,7 +1413641,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:39:55+03:00"
+      "fetched_at": "2026-12-11T01:36:46+03:00"
     },
     "TP.IHRISICREV4.TT": {
       "id": "TP.IHRISICREV4.TT",
@@ -1414057,7 +1414127,7 @@
         "2026-09-01": "2026-9",
         "2026-10-01": "2026-10"
       },
-      "fetched_at": "2026-12-10T04:39:57+03:00"
+      "fetched_at": "2026-12-11T01:36:48+03:00"
     },
     "TP.ITHISICREV4.TT": {
       "id": "TP.ITHISICREV4.TT",
@@ -1414543,7 +1414613,7 @@
         "2026-09-01": "2026-9",
         "2026-10-01": "2026-10"
       },
-      "fetched_at": "2026-12-10T04:39:59+03:00"
+      "fetched_at": "2026-12-11T01:36:50+03:00"
     },
     "TP.KFE.TR": {
       "id": "TP.KFE.TR",
@@ -1415029,7 +1415099,7 @@
         "2026-09-01": "2026-9",
         "2026-10-01": "2026-10"
       },
-      "fetched_at": "2026-12-10T04:39:59+03:00"
+      "fetched_at": "2026-12-11T01:36:50+03:00"
     },
     "TP.KKO.MA": {
       "id": "TP.KKO.MA",
@@ -1415520,7 +1415590,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:40:00+03:00"
+      "fetched_at": "2026-12-11T01:36:52+03:00"
     },
     "TP.KKO2.IS.TOP": {
       "id": "TP.KKO2.IS.TOP",
@@ -1416011,7 +1416081,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:40:00+03:00"
+      "fetched_at": "2026-12-11T01:36:52+03:00"
     },
     "TP.KREHACBS.A1": {
       "id": "TP.KREHACBS.A1",
@@ -1416497,7 +1416567,7 @@
         "2026-09-01": "2026-9",
         "2026-10-01": "2026-10"
       },
-      "fetched_at": "2026-12-10T04:40:02+03:00"
+      "fetched_at": "2026-12-11T01:36:53+03:00"
     },
     "TP.KTF17": {
       "id": "TP.KTF17",
@@ -1418161,6 +1418231,10 @@
         {
           "date": "2026-11-27",
           "value": 49.41
+        },
+        {
+          "date": "2026-12-04",
+          "value": 52.89
         }
       ],
       "periods": {
@@ -1418576,9 +1418650,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:03+03:00"
+      "fetched_at": "2026-12-11T01:36:55+03:00"
     },
     "TP.KTFTUK": {
       "id": "TP.KTFTUK",
@@ -1420242,6 +1420317,10 @@
         {
           "date": "2026-11-27",
           "value": 58.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 58.89
         }
       ],
       "periods": {
@@ -1420657,9 +1420736,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:03+03:00"
+      "fetched_at": "2026-12-11T01:36:55+03:00"
     },
     "TP.KVDB07": {
       "id": "TP.KVDB07",
@@ -1421140,7 +1421220,7 @@
         "2026-08-01": "2026-8",
         "2026-09-01": "2026-9"
       },
-      "fetched_at": "2026-12-10T04:40:04+03:00"
+      "fetched_at": "2026-12-11T01:36:55+03:00"
     },
     "TP.KVDB12": {
       "id": "TP.KVDB12",
@@ -1421621,7 +1421701,7 @@
         "2026-08-01": "2026-8",
         "2026-09-01": "2026-9"
       },
-      "fetched_at": "2026-12-10T04:40:04+03:00"
+      "fetched_at": "2026-12-11T01:36:55+03:00"
     },
     "TP.KVDB19": {
       "id": "TP.KVDB19",
@@ -1422102,7 +1422182,7 @@
         "2026-08-01": "2026-8",
         "2026-09-01": "2026-9"
       },
-      "fetched_at": "2026-12-10T04:40:04+03:00"
+      "fetched_at": "2026-12-11T01:36:55+03:00"
     },
     "TP.TRY.MT06": {
       "id": "TP.TRY.MT06",
@@ -1423766,6 +1423846,10 @@
         {
           "date": "2026-11-27",
           "value": 42.35
+        },
+        {
+          "date": "2026-12-04",
+          "value": 43.31
         }
       ],
       "periods": {
@@ -1424181,9 +1424265,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:07+03:00"
+      "fetched_at": "2026-12-11T01:36:57+03:00"
     },
     "TP.TUFE1YI.T1": {
       "id": "TP.TUFE1YI.T1",
@@ -1424674,7 +1424759,7 @@
         "2026-10-01": "2026-10",
         "2026-11-01": "2026-11"
       },
-      "fetched_at": "2026-12-10T04:40:07+03:00"
+      "fetched_at": "2026-12-11T01:36:59+03:00"
     },
     "TP.BRUTDBORCOZEL.G15": {
       "id": "TP.BRUTDBORCOZEL.G15",
@@ -1424845,7 +1424930,7 @@
         "2026-04-01": "2026-Q2",
         "2026-07-01": "2026-Q3"
       },
-      "fetched_at": "2026-12-10T04:39:50+03:00"
+      "fetched_at": "2026-12-11T01:36:40+03:00"
     },
     "TP.BRUTDBORCOZEL.G28": {
       "id": "TP.BRUTDBORCOZEL.G28",
@@ -1425016,7 +1425101,7 @@
         "2026-04-01": "2026-Q2",
         "2026-07-01": "2026-Q3"
       },
-      "fetched_at": "2026-12-10T04:39:50+03:00"
+      "fetched_at": "2026-12-11T01:36:40+03:00"
     },
     "TP.SWAPTEKTAR.TOTALSTOKALIMYONLU": {
       "id": "TP.SWAPTEKTAR.TOTALSTOKALIMYONLU",
@@ -1430988,6 +1431073,10 @@
         {
           "date": "2026-12-09",
           "value": 18923.077
+        },
+        {
+          "date": "2026-12-10",
+          "value": 18657.077
         }
       ],
       "periods": {
@@ -1433062,9 +1433151,10 @@
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
         "2026-12-08": "08-12-2026",
-        "2026-12-09": "09-12-2026"
+        "2026-12-09": "09-12-2026",
+        "2026-12-10": "10-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU": {
       "id": "TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU",
@@ -1439036,6 +1439126,10 @@
         {
           "date": "2026-12-09",
           "value": 1964.71268
+        },
+        {
+          "date": "2026-12-10",
+          "value": 2425.33973
         }
       ],
       "periods": {
@@ -1441110,9 +1441204,10 @@
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
         "2026-12-08": "08-12-2026",
-        "2026-12-09": "09-12-2026"
+        "2026-12-09": "09-12-2026",
+        "2026-12-10": "10-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "BFRC.NETFX.SWAPEX": {
       "provider": "derived",
@@ -1441120,7 +1441215,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-10T05:58:14+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-11-27",
       "estimated": true,
@@ -1447063,6 +1447158,10 @@
         {
           "date": "2026-12-08",
           "value": 5968.6224271754845
+        },
+        {
+          "date": "2026-12-09",
+          "value": 6533.5008107653775
         }
       ]
     },
@@ -1447072,7 +1447171,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-10T05:58:14+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-11-27",
       "estimated": true,
@@ -1453011,6 +1453110,10 @@
         {
           "date": "2026-12-08",
           "value": 2486.7949441352775
+        },
+        {
+          "date": "2026-12-09",
+          "value": 564.878383589893
         }
       ]
     },
@@ -1453021,7 +1453124,7 @@
       "source": "TCMB / EVDS — Günlük Analitik Bilanço; hesaplama: BFRC",
       "unit": "Bin TL",
       "frequency": "İŞ GÜNÜ",
-      "fetched_at": "2026-12-10T05:58:15+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "observations": [
         {
           "date": "2019-01-02",
@@ -1460982,6 +1461085,10 @@
         {
           "date": "2026-12-08",
           "value": 1595032548.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 1650019800.0
         }
       ]
     },
@@ -1460992,7 +1461099,7 @@
       "source": "TCMB / EVDS — Günlük Analitik Bilanço; hesaplama: BFRC",
       "unit": "Bin TL",
       "frequency": "İŞ GÜNÜ",
-      "fetched_at": "2026-12-10T05:58:15+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "observations": [
         {
           "date": "2019-01-02",
@@ -1468953,6 +1469060,10 @@
         {
           "date": "2026-12-08",
           "value": 4427447688.0
+        },
+        {
+          "date": "2026-12-09",
+          "value": 4424521421.0
         }
       ]
     },
@@ -1476781,7 +1476892,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-10T05:58:14+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-11-27",
       "estimated": true,
@@ -1482728,6 +1482839,10 @@
         {
           "date": "2026-12-08",
           "value": -1586.0577433374092
+        },
+        {
+          "date": "2026-12-09",
+          "value": -978.0917120488702
         }
       ]
     },
@@ -1482737,7 +1482852,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-10T05:58:14+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-11-27",
       "estimated": true,
@@ -1488680,6 +1488795,10 @@
         {
           "date": "2026-12-08",
           "value": 2439.867743603725
+        },
+        {
+          "date": "2026-12-09",
+          "value": 607.9660312885389
         }
       ]
     },
@@ -1488690,7 +1488809,7 @@
       "source": "TCMB / EVDS — Stand By (Cari) Net Uluslararası Rezervler",
       "unit": "Milyon ABD doları",
       "frequency": "HAFTALIK(CUMA)",
-      "fetched_at": "2026-12-10T04:40:19+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "observations": [
         {
           "date": "2019-01-04",
@@ -1490271,6 +1490390,10 @@
         {
           "date": "2026-11-27",
           "value": 27109.879256562017
+        },
+        {
+          "date": "2026-12-04",
+          "value": 33264.153535091034
         }
       ]
     },
@@ -1560877,6 +1561000,10 @@
         {
           "date": "2026-11-27",
           "value": 138987410.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 138522425.0
         }
       ],
       "periods": {
@@ -1561292,9 +1561419,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "TP.BL0823": {
       "id": "TP.BL0823",
@@ -1564395,6 +1564523,10 @@
         {
           "date": "2026-11-27",
           "value": 10161549.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 5922546.0
         }
       ],
       "periods": {
@@ -1564810,9 +1564942,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "TP.BL136": {
       "id": "TP.BL136",
@@ -1566184,6 +1566317,10 @@
         {
           "date": "2026-11-27",
           "value": 160054822.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 147182692.0
         }
       ],
       "periods": {
@@ -1566599,9 +1566736,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "TP.BL089": {
       "id": "TP.BL089",
@@ -1568265,6 +1568403,10 @@
         {
           "date": "2026-11-27",
           "value": 1293322914.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 1296144804.0
         }
       ],
       "periods": {
@@ -1568680,9 +1568822,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "TP.BL0891": {
       "id": "TP.BL0891",
@@ -1572266,6 +1572409,10 @@
         {
           "date": "2026-11-27",
           "value": 179168629.0
+        },
+        {
+          "date": "2026-12-04",
+          "value": 178569216.0
         }
       ],
       "periods": {
@@ -1572681,9 +1572828,10 @@
         "2026-11-06": "06-11-2026",
         "2026-11-13": "13-11-2026",
         "2026-11-20": "20-11-2026",
-        "2026-11-27": "27-11-2026"
+        "2026-11-27": "27-11-2026",
+        "2026-12-04": "04-12-2026"
       },
-      "fetched_at": "2026-12-10T04:40:22+03:00"
+      "fetched_at": "2026-12-11T01:37:11+03:00"
     },
     "TP.BL142": {
       "id": "TP.BL142",
@@ -1587788,9 +1587936,13 @@
         {
           "date": "2026-12-09",
           "value": 3773.35
+        },
+        {
+          "date": "2026-12-10",
+          "value": 3769.6
         }
       ],
-      "fetched_at": "2026-12-10T05:58:23+03:00"
+      "fetched_at": "2026-12-11T01:37:14+03:00"
     },
     "BFRC.NETFX.GOLD.ADJUSTED.CHANGE": {
       "id": "BFRC.NETFX.GOLD.ADJUSTED.CHANGE",
@@ -1611874,6 +1612026,10 @@
         {
           "date": "2026-12-09",
           "value": 1964.71268
+        },
+        {
+          "date": "2026-12-10",
+          "value": 2425.33973
         }
       ],
       "periods": {
@@ -1613948,9 +1614104,10 @@
         "2026-12-04": "04-12-2026",
         "2026-12-07": "07-12-2026",
         "2026-12-08": "08-12-2026",
-        "2026-12-09": "09-12-2026"
+        "2026-12-09": "09-12-2026",
+        "2026-12-10": "10-12-2026"
       },
-      "fetched_at": "2026-12-10T05:58:29+03:00"
+      "fetched_at": "2026-12-11T01:37:19+03:00"
     },
     "BFRC.GOLD.NET.CHANGE": {
       "provider": "derived",
@@ -1631884,48 +1632041,63 @@
         },
         {
           "date": "2026-12-04",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3644.9,
-          "gross_gold_million_usd": 85691.599,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -34947.5132649559,
+          "gross_gold_million_usd": 85795.9716815085,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -34774.88665894916,
           "gold_swap_million_usd": 1465.25274,
-          "net_gold_million_usd": 49278.8329950441,
+          "net_gold_million_usd": 49555.832282559335,
           "previous_date": "2026-12-03",
-          "net_gold_change_million_usd": -1458.437739857327
+          "net_gold_change_million_usd": -1181.4384523420886
         },
         {
           "date": "2026-12-07",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3771.9,
-          "gross_gold_million_usd": 88677.369,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36165.19665397875,
+          "gross_gold_million_usd": 88785.37836030671,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -35986.555183651224,
           "gold_swap_million_usd": 1902.01432,
-          "net_gold_million_usd": 50610.15802602125,
+          "net_gold_million_usd": 50896.80885665549,
           "previous_date": "2026-12-04",
-          "net_gold_change_million_usd": 1331.3250309771538
+          "net_gold_change_million_usd": 1340.976574096152
         },
         {
           "date": "2026-12-08",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3782.5,
-          "gross_gold_million_usd": 88926.57500000001,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36266.830070700344,
+          "gross_gold_million_usd": 89034.88789412766,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36087.68657232714,
           "gold_swap_million_usd": 2113.71523,
-          "net_gold_million_usd": 50546.02969929967,
+          "net_gold_million_usd": 50833.48609180052,
           "previous_date": "2026-12-07",
-          "net_gold_change_million_usd": -64.12832672158402
+          "net_gold_change_million_usd": -63.3227648549655
+        },
+        {
+          "date": "2026-12-09",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
+          "source": "EVDS",
+          "gold_million_ounces": 23.538635266127603,
+          "gold_price_usd": 3773.35,
+          "gross_gold_million_usd": 88819.50938144259,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36000.389194366326,
+          "gold_swap_million_usd": 1964.71268,
+          "net_gold_million_usd": 50854.40750707627,
+          "previous_date": "2026-12-08",
+          "net_gold_change_million_usd": 20.921415275748586
         }
       ],
       "id": "BFRC.GOLD.NET.CHANGE",
@@ -1636897,7 +1637069,11 @@
         },
         {
           "date": "2026-12-08",
-          "value": -64.12832672158402
+          "value": -63.3227648549655
+        },
+        {
+          "date": "2026-12-09",
+          "value": 20.921415275748586
         }
       ],
       "level_audit": [
@@ -1652745,45 +1652921,58 @@
         },
         {
           "date": "2026-12-04",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3644.9,
-          "gross_gold_million_usd": 85691.599,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -34947.5132649559,
+          "gross_gold_million_usd": 85795.9716815085,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -34774.88665894916,
           "gold_swap_million_usd": 1465.25274,
-          "net_gold_million_usd": 49278.8329950441
+          "net_gold_million_usd": 49555.832282559335
         },
         {
           "date": "2026-12-07",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3771.9,
-          "gross_gold_million_usd": 88677.369,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36165.19665397875,
+          "gross_gold_million_usd": 88785.37836030671,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -35986.555183651224,
           "gold_swap_million_usd": 1902.01432,
-          "net_gold_million_usd": 50610.15802602125
+          "net_gold_million_usd": 50896.80885665549
         },
         {
           "date": "2026-12-08",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3782.5,
-          "gross_gold_million_usd": 88926.57500000001,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36266.830070700344,
+          "gross_gold_million_usd": 89034.88789412766,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36087.68657232714,
           "gold_swap_million_usd": 2113.71523,
-          "net_gold_million_usd": 50546.02969929967
+          "net_gold_million_usd": 50833.48609180052
+        },
+        {
+          "date": "2026-12-09",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
+          "source": "EVDS",
+          "gold_million_ounces": 23.538635266127603,
+          "gold_price_usd": 3773.35,
+          "gross_gold_million_usd": 88819.50938144259,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36000.389194366326,
+          "gold_swap_million_usd": 1964.71268,
+          "net_gold_million_usd": 50854.40750707627
         }
       ],
-      "fetched_at": "2026-12-10T05:58:29+03:00"
+      "fetched_at": "2026-12-11T01:37:20+03:00"
     },
     "BFRC.GOLD.NET.USD": {
       "provider": "derived",
@@ -1670717,48 +1670906,63 @@
         },
         {
           "date": "2026-12-04",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3644.9,
-          "gross_gold_million_usd": 85691.599,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -34947.5132649559,
+          "gross_gold_million_usd": 85795.9716815085,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -34774.88665894916,
           "gold_swap_million_usd": 1465.25274,
-          "net_gold_million_usd": 49278.8329950441,
+          "net_gold_million_usd": 49555.832282559335,
           "previous_date": "2026-12-03",
-          "net_gold_change_million_usd": -1458.437739857327
+          "net_gold_change_million_usd": -1181.4384523420886
         },
         {
           "date": "2026-12-07",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3771.9,
-          "gross_gold_million_usd": 88677.369,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36165.19665397875,
+          "gross_gold_million_usd": 88785.37836030671,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -35986.555183651224,
           "gold_swap_million_usd": 1902.01432,
-          "net_gold_million_usd": 50610.15802602125,
+          "net_gold_million_usd": 50896.80885665549,
           "previous_date": "2026-12-04",
-          "net_gold_change_million_usd": 1331.3250309771538
+          "net_gold_change_million_usd": 1340.976574096152
         },
         {
           "date": "2026-12-08",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3782.5,
-          "gross_gold_million_usd": 88926.57500000001,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36266.830070700344,
+          "gross_gold_million_usd": 89034.88789412766,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36087.68657232714,
           "gold_swap_million_usd": 2113.71523,
-          "net_gold_million_usd": 50546.02969929967,
+          "net_gold_million_usd": 50833.48609180052,
           "previous_date": "2026-12-07",
-          "net_gold_change_million_usd": -64.12832672158402
+          "net_gold_change_million_usd": -63.3227648549655
+        },
+        {
+          "date": "2026-12-09",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
+          "source": "EVDS",
+          "gold_million_ounces": 23.538635266127603,
+          "gold_price_usd": 3773.35,
+          "gross_gold_million_usd": 88819.50938144259,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36000.389194366326,
+          "gold_swap_million_usd": 1964.71268,
+          "net_gold_million_usd": 50854.40750707627,
+          "previous_date": "2026-12-08",
+          "net_gold_change_million_usd": 20.921415275748586
         }
       ],
       "id": "BFRC.GOLD.NET.USD",
@@ -1675730,7 +1675934,11 @@
         },
         {
           "date": "2026-12-08",
-          "value": 50546.02969929967
+          "value": 50833.48609180052
+        },
+        {
+          "date": "2026-12-09",
+          "value": 50854.40750707627
         }
       ],
       "level_audit": [
@@ -1691578,45 +1691786,58 @@
         },
         {
           "date": "2026-12-04",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3644.9,
-          "gross_gold_million_usd": 85691.599,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -34947.5132649559,
+          "gross_gold_million_usd": 85795.9716815085,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -34774.88665894916,
           "gold_swap_million_usd": 1465.25274,
-          "net_gold_million_usd": 49278.8329950441
+          "net_gold_million_usd": 49555.832282559335
         },
         {
           "date": "2026-12-07",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3771.9,
-          "gross_gold_million_usd": 88677.369,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36165.19665397875,
+          "gross_gold_million_usd": 88785.37836030671,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -35986.555183651224,
           "gold_swap_million_usd": 1902.01432,
-          "net_gold_million_usd": 50610.15802602125
+          "net_gold_million_usd": 50896.80885665549
         },
         {
           "date": "2026-12-08",
-          "weekly_gold_reference": "2026-11-27",
-          "weekly_gold_reference_source": "Excel haftalık referans",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
           "source": "EVDS",
-          "gold_million_ounces": 23.51,
+          "gold_million_ounces": 23.538635266127603,
           "gold_price_usd": 3782.5,
-          "gross_gold_million_usd": 88926.57500000001,
-          "passive_million_ounces": -9.588058181282312,
-          "gold_liabilities_signed_million_usd": -36266.830070700344,
+          "gross_gold_million_usd": 89034.88789412766,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36087.68657232714,
           "gold_swap_million_usd": 2113.71523,
-          "net_gold_million_usd": 50546.02969929967
+          "net_gold_million_usd": 50833.48609180052
+        },
+        {
+          "date": "2026-12-09",
+          "weekly_gold_reference": "2026-12-04",
+          "weekly_gold_reference_source": "TCMB / EVDS",
+          "source": "EVDS",
+          "gold_million_ounces": 23.538635266127603,
+          "gold_price_usd": 3773.35,
+          "gross_gold_million_usd": 88819.50938144259,
+          "passive_million_ounces": -9.54069704489812,
+          "gold_liabilities_signed_million_usd": -36000.389194366326,
+          "gold_swap_million_usd": 1964.71268,
+          "net_gold_million_usd": 50854.40750707627
         }
       ],
-      "fetched_at": "2026-12-10T05:58:29+03:00"
+      "fetched_at": "2026-12-11T01:37:20+03:00"
     },
     "BFRC.NETFX.TREASURYEX.GOLDNETEX.CHANGE": {
       "provider": "derived",
@@ -1691624,7 +1691845,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-10T05:58:14+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-11-27",
       "estimated": true,
@@ -1697566,7 +1697787,11 @@
         },
         {
           "date": "2026-12-08",
-          "value": 2503.9960703253164
+          "value": 2503.1905084586906
+        },
+        {
+          "date": "2026-12-09",
+          "value": 587.0446160127904
         }
       ]
     },
@@ -1698117,6 +1698342,10 @@
           "value": 23.51
         },
         {
+          "date": "2026-12-04",
+          "value": 23.538635266127603
+        },
+        {
           "date": "2026-03-13",
           "value": 26.391
         },
@@ -1698132,7 +1698361,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-10T05:58:14+03:00",
+      "fetched_at": "2026-12-11T01:37:05+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-11-27",
       "estimated": true,
@@ -1704074,7 +1704303,11 @@
         },
         {
           "date": "2026-12-08",
-          "value": -52132.08744263707
+          "value": -52419.54383513793
+        },
+        {
+          "date": "2026-12-09",
+          "value": -51832.49921912514
         }
       ]
     },
@@ -1705459,11 +1705692,11 @@
         "2026-08-01": "2026-8",
         "2026-09-01": "2026-9"
       },
-      "fetched_at": "2026-12-10T04:40:23+03:00"
+      "fetched_at": "2026-12-11T01:37:13+03:00"
     }
   },
   "_fx_weekly": {
-    "fetched_at": "2026-12-10T04:40:23+03:00",
+    "fetched_at": "2026-12-11T01:37:13+03:00",
     "date_parser_version": 3,
     "rows": [
       {
@@ -1706236,16 +1706469,22 @@
         "total": -20126.0,
         "gold_million_ounces": 23.51016300416352,
         "source": "TCMB haftalık rezerv/likidite tablosu"
+      },
+      {
+        "date": "2026-12-04",
+        "total": -25905.0,
+        "gold_million_ounces": 23.538635266127603,
+        "source": "TCMB haftalık rezerv/likidite tablosu"
       }
     ]
   },
   "_fx_calculation_last": {
-    "date": "2026-12-08",
-    "T": -1586.0577433374092,
-    "U": 5968.6224271754845,
-    "F": 31318.93309666259,
-    "H": 7554.680170512894,
-    "R": -32904.99084,
+    "date": "2026-12-09",
+    "T": -978.0917120488702,
+    "U": 6533.5008107653775,
+    "F": 32381.901677951133,
+    "H": 7511.592522814248,
+    "R": -33359.99339,
     "Q": -16401.62907,
     "anchor_date": "2026-11-27"
   },
@@ -1707119,7 +1707358,7 @@
       2024,
       2025
     ],
-    "fetched_at": "2026-12-10T05:58:23+03:00",
+    "fetched_at": "2026-12-11T01:37:14+03:00",
     "observations": [
       {
         "date": "2019-01-02",
@@ -1715100,6 +1715339,10 @@
       {
         "date": "2026-12-09",
         "value": 3773.35
+      },
+      {
+        "date": "2026-12-10",
+        "value": 3769.6
       }
     ]
   }
