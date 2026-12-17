@@ -1308,7 +1308,8 @@ def attach_daily_fx(records,cache,errors,now):
         {'date':r['date'],'value':r['gold_million_ounces']} for r in by_date.values()
         if isinstance(r.get('gold_million_ounces'),(int,float)) and r['gold_million_ounces']>0]}
     try:
-        derived,details=daily_fx_records(records,list(by_date.values()),now)
+        notes=[]
+        derived,details=daily_fx_records(records,list(by_date.values()),now,notes)
         records.update(derived)
         cache['_fx_calculation_last']=details[-1]
         latest_input=max(r['date'] for r in records[FX_RAW[0]]['observations']
@@ -1317,7 +1318,8 @@ def attach_daily_fx(records,cache,errors,now):
             errors.append('Net döviz pozisyonu '+details[-1]['date']+' tarihinde kaldı; '
                           'günlük bilanço '+latest_input+' tarihine kadar mevcut. '
                           'Swap referansı: '+details[-1]['anchor_date']+
-                          '. Eksik günlük girdileri veya haftalık swap güncelliğini kontrol edin.')
+                          '. '+(' '.join(notes) if notes else
+                          'Eksik günlük girdileri veya haftalık swap güncelliğini kontrol edin.'))
     except DataError as error:errors.append('Net döviz pozisyonu: '+str(error))
 
 
