@@ -90764,7 +90764,7 @@
         "2026-12-21": "21-12-2026",
         "2026-12-22": "22-12-2026"
       },
-      "fetched_at": "2026-12-23T16:44:55+03:00"
+      "fetched_at": "2026-12-23T21:04:46+03:00"
     },
     "TP.AB.A03": {
       "id": "TP.AB.A03",
@@ -189880,7 +189880,7 @@
         "2026-12-21": "21-12-2026",
         "2026-12-22": "22-12-2026"
       },
-      "fetched_at": "2026-12-23T16:44:55+03:00"
+      "fetched_at": "2026-12-23T21:04:46+03:00"
     },
     "TP.AB.A11": {
       "id": "TP.AB.A11",
@@ -219759,7 +219759,7 @@
         "2026-12-21": "21-12-2026",
         "2026-12-22": "22-12-2026"
       },
-      "fetched_at": "2026-12-23T16:44:55+03:00"
+      "fetched_at": "2026-12-23T21:04:46+03:00"
     },
     "TP.AB.A14": {
       "id": "TP.AB.A14",
@@ -239747,7 +239747,7 @@
         "2026-12-21": "21-12-2026",
         "2026-12-22": "22-12-2026"
       },
-      "fetched_at": "2026-12-23T16:44:55+03:00"
+      "fetched_at": "2026-12-23T21:04:46+03:00"
     },
     "TP.AB.A16": {
       "id": "TP.AB.A16",
@@ -974221,7 +974221,7 @@
         "2026-12-22": "22-12-2026",
         "2026-12-23": "23-12-2026"
       },
-      "fetched_at": "2026-12-23T16:44:58+03:00"
+      "fetched_at": "2026-12-23T21:04:46+03:00"
     },
     "TP.DK.USD.S.YTL": {
       "id": "TP.DK.USD.S.YTL",
@@ -1431443,6 +1431443,10 @@
         {
           "date": "2026-12-22",
           "value": 17484.077
+        },
+        {
+          "date": "2026-12-23",
+          "value": 17258.077
         }
       ],
       "periods": {
@@ -1433526,9 +1433530,10 @@
         "2026-12-17": "17-12-2026",
         "2026-12-18": "18-12-2026",
         "2026-12-21": "21-12-2026",
-        "2026-12-22": "22-12-2026"
+        "2026-12-22": "22-12-2026",
+        "2026-12-23": "23-12-2026"
       },
-      "fetched_at": "2026-12-23T16:45:03+03:00"
+      "fetched_at": "2026-12-23T21:04:52+03:00"
     },
     "TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU": {
       "id": "TP.SWAPTEKTAR.TOTALSTOKSATIMYONLU",
@@ -1439536,6 +1439541,10 @@
         {
           "date": "2026-12-22",
           "value": 3806.51405
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3859.49959
         }
       ],
       "periods": {
@@ -1441619,9 +1441628,10 @@
         "2026-12-17": "17-12-2026",
         "2026-12-18": "18-12-2026",
         "2026-12-21": "21-12-2026",
-        "2026-12-22": "22-12-2026"
+        "2026-12-22": "22-12-2026",
+        "2026-12-23": "23-12-2026"
       },
-      "fetched_at": "2026-12-23T16:45:03+03:00"
+      "fetched_at": "2026-12-23T21:04:52+03:00"
     },
     "BFRC.NETFX.SWAPEX": {
       "provider": "derived",
@@ -1441629,7 +1441639,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-12-11",
       "estimated": true,
@@ -1447621,7 +1447631,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-12-11",
       "estimated": true,
@@ -1453610,7 +1453620,7 @@
       "source": "TCMB / EVDS — Günlük Analitik Bilanço; hesaplama: BFRC",
       "unit": "Bin TL",
       "frequency": "İŞ GÜNÜ",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "observations": [
         {
           "date": "2019-01-02",
@@ -1461621,7 +1461631,7 @@
       "source": "TCMB / EVDS — Günlük Analitik Bilanço; hesaplama: BFRC",
       "unit": "Bin TL",
       "frequency": "İŞ GÜNÜ",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "observations": [
         {
           "date": "2019-01-02",
@@ -1477450,7 +1477460,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-12-11",
       "estimated": true,
@@ -1483446,7 +1483456,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-12-11",
       "estimated": true,
@@ -1588631,9 +1588641,13 @@
         {
           "date": "2026-12-22",
           "value": 3585.9
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3603.1
         }
       ],
-      "fetched_at": "2026-12-23T16:45:04+03:00"
+      "fetched_at": "2026-12-23T21:04:54+03:00"
     },
     "BFRC.NETFX.GOLD.ADJUSTED.CHANGE": {
       "id": "BFRC.NETFX.GOLD.ADJUSTED.CHANGE",
@@ -1612753,6 +1612767,10 @@
         {
           "date": "2026-12-22",
           "value": 3806.51405
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3859.49959
         }
       ],
       "periods": {
@@ -1614836,9 +1614854,10 @@
         "2026-12-17": "17-12-2026",
         "2026-12-18": "18-12-2026",
         "2026-12-21": "21-12-2026",
-        "2026-12-22": "22-12-2026"
+        "2026-12-22": "22-12-2026",
+        "2026-12-23": "23-12-2026"
       },
-      "fetched_at": "2026-12-23T16:45:10+03:00"
+      "fetched_at": "2026-12-23T21:04:59+03:00"
     },
     "BFRC.GOLD.NET.CHANGE": {
       "provider": "derived",
@@ -1653991,7 +1654010,7 @@
           "net_gold_million_usd": 45460.66581462626
         }
       ],
-      "fetched_at": "2026-12-23T16:45:10+03:00"
+      "fetched_at": "2026-12-23T21:04:59+03:00"
     },
     "BFRC.GOLD.NET.USD": {
       "provider": "derived",
@@ -1693144,7 +1693163,7 @@
           "net_gold_million_usd": 45460.66581462626
         }
       ],
-      "fetched_at": "2026-12-23T16:45:10+03:00"
+      "fetched_at": "2026-12-23T21:04:59+03:00"
     },
     "BFRC.NETFX.TREASURYEX.GOLDNETEX.CHANGE": {
       "provider": "derived",
@@ -1693152,7 +1693171,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-12-11",
       "estimated": true,
@@ -1699708,7 +1699727,7 @@
       "frequency": "Günlük tahmin",
       "audit": [],
       "source": "Excel arşivi; yeni gözlemler: TCMB / EVDS / Westmetall",
-      "fetched_at": "2026-12-23T16:44:55+03:00",
+      "fetched_at": "2026-12-23T21:04:46+03:00",
       "group": "Günlük net döviz pozisyonu",
       "weekly_anchor": "2026-12-11",
       "estimated": true,
@@ -1708760,7 +1708779,7 @@
       2024,
       2025
     ],
-    "fetched_at": "2026-12-23T16:45:04+03:00",
+    "fetched_at": "2026-12-23T21:04:54+03:00",
     "observations": [
       {
         "date": "2019-01-02",
@@ -1716777,6 +1716796,10 @@
       {
         "date": "2026-12-22",
         "value": 3585.9
+      },
+      {
+        "date": "2026-12-23",
+        "value": 3603.1
       }
     ]
   }
