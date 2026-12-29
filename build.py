@@ -805,13 +805,24 @@ def reusable_after_release(record,spec,now):
 
 
 def fetch_curated_group(specs,today):
+    if len(specs)==1 and specs[0]['code']=='TP.TUFE1YI.T1':
+        # A monthly series since 2019 fits in a single EVDS response.
+        try:
+            return _fetch_curated_group(specs,today,monthly=True)
+        except DataError as exc:
+            if str(exc)!='API HTTP 400':raise
+            print('Yİ-ÜFE HTTP 400, kısa tarih aralıklarıyla yeniden deneniyor',flush=True)
+    return _fetch_curated_group(specs,today)
+
+
+def _fetch_curated_group(specs,today,monthly=False):
     # Fetch only the few codes used by the curated charts, never all group subitems.
     buckets={s["code"]:[] for s in specs};periods={s["code"]:{} for s in specs}
     print("EVDS alınıyor:",specs[0]["group"],flush=True)
     with session() as client:
         start=date(2019,1,1)
         while start<=today:
-            end=min(today,start+timedelta(days=899))  # below EVDS's 1000-observation cap
+            end=today if monthly else min(today,start+timedelta(days=899))
             result=evds3_json(client,"",{"series":"-".join(buckets),
                 "startDate":start.strftime("%d-%m-%Y"),"endDate":end.strftime("%d-%m-%Y"),"type":"json"})
             if not isinstance(result,dict) or not isinstance(result.get("items"),list):
@@ -837,6 +848,15 @@ def fetch_curated_group(specs,today):
     return result
 
 
+# https://www.lbma.org.uk/articles/market-and-lbma-price-auction-closing-times-2026
+LONDON_AM_CLOSURES={'2026-12-25','2026-12-28','2027-01-01'}
+
+
+def london_closures(records):
+    return {r['date'] for r in records.get(GOLD_ADJUSTED_CODE,{}).get('level_audit',[])
+            if r['date'] in LONDON_AM_CLOSURES and r.get('missing_inputs')==['London AM fiyatı']}
+
+
 def write_curated(output,records,errors,stamp,demo=False):
     output.mkdir(exist_ok=True);(output/"charts").mkdir(exist_ok=True)
     (output/"plotly.min.js").write_text(get_plotlyjs(),encoding="utf-8")
@@ -851,7 +871,7 @@ def write_curated(output,records,errors,stamp,demo=False):
         choices.append(item)
     (output/"panel-data.json").write_text(json.dumps({"choices":choices},ensure_ascii=False),encoding="utf-8")
     (output/"status.json").write_text(json.dumps({"built_at":stamp,"demo":demo,
-        "menu_count":len(CURATED_CHARTS),"available_charts":available,"errors":errors},ensure_ascii=False,indent=2),encoding="utf-8")
+        "london_am_closures":sorted(london_closures(records)),"menu_count":len(CURATED_CHARTS),"available_charts":available,"errors":errors},ensure_ascii=False,indent=2),encoding="utf-8")
     warning='<p class="notice">DEMO — Sentetik değerler; gerçek veri değildir.</p>' if demo else ''
     if errors:
         warning+='<details class="notice"><summary>Bazı veriler yenilenemedi</summary><ul>'+''.join('<li>'+escape(e)+'</li>' for e in errors)+'</ul></details>'
@@ -899,6 +919,9 @@ catch(e){if(token===generation)msg.textContent='Grafik yüklenemedi. Sayfayı ye
 select.disabled=false;select.addEventListener('change',draw);draw();
 }).catch(()=>{msg.textContent='Veriler yüklenemedi. Sayfayı yenileyin.';});
 </script></body></html>'''
+    if not demo and london_closures(records) and max(london_closures(records)) >= (date.fromisoformat(stamp[:10])-timedelta(days=7)).isoformat():
+        dates=', '.join(sorted(london_closures(records)))
+        html=html.replace('</footer>', '<br>LBMA tatili nedeniyle London AM fiyatı yayımlanmayan günler ('+dates+'). Bu günlerde altın hesaplaması yapılmadı.</footer>')
     html=html.replace('LOGO',CURATED_LOGO).replace('WARNING',warning).replace('STAMP_JSON',json.dumps(stamp)).replace('STAMP',escape(stamp))
     (output/'index.html').write_text(html,encoding='utf-8')
     if GOLD_ADJUSTED_CODE in records:
@@ -1867,7 +1890,8 @@ def attach_gold_adjustment(records,cache,errors,today):
             if row['date'] in ('2026-05-26','2026-06-01') and row.get('missing_inputs'):
                 errors.append('Net altın '+row['date']+': '+', '.join(row['missing_inputs']))
         levels=records['TP.AB.A02']['observations']
-        latest=max(r['date'] for r in levels if r.get('value') is not None)
+        closed=london_closures(records)
+        latest=max((r['date'] for r in levels if r.get('value') is not None and r['date'] not in closed),default='')
         last=max(r['date'] for r in records[GOLD_LEVEL_CODE]['observations'] if r['value'] is not None)
         if last<latest:
             missing=next((r.get('missing_inputs',[]) for r in records[GOLD_ADJUSTED_CODE]['level_audit']
