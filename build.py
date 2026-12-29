@@ -1766,6 +1766,26 @@ def gold_adjustment_records(records,prices,today):
                 if isinstance(r.get('value'),(int,float)) and math.isfinite(r['value']) and r['date']<=today.isoformat()}
     days=points('TP.AB.A02')
     am={r['date']:r['value'] for r in prices if r['date']<=today.isoformat() and r['value']>0}
+    # London bank holidays only. Keep carried prices out of the raw fixing series.
+    closed={'2026-12-25','2026-12-28','2027-01-01','2027-03-26','2027-03-29',
+            '2027-05-03','2027-05-31','2027-08-30','2027-12-27','2027-12-28'}
+    if today.year>=2028 and any(d>="2028-01-01" for d in days.keys()-am.keys()):
+        try:
+            with session() as client:
+                events=get_json(client,"https://www.gov.uk/bank-holidays.json")["england-and-wales"]["events"]
+                closed.update(e["date"] for e in events if e["date"]>="2028-01-01")
+        except (DataError,KeyError,TypeError,ValueError):
+            print("Londra tatil takvimi alınamadı; bilinmeyen tarihler doldurulmadı.")
+    carried={}
+    for d in sorted(days.keys() - am.keys()):
+        if d not in closed:continue
+        prior=date.fromisoformat(d)-timedelta(days=1)
+        while prior.weekday()>=5 or prior.isoformat() in closed:
+            prior-=timedelta(days=1)
+        key=prior.isoformat()
+        if key in am:
+            am[d]=am[key]
+            carried[d]=key
     gold_stock=points(NET_GOLD_ASSET)
     liabilities=[points(c) for c in WORKBOOK_LIABILITY_CODES]
     usd=points('TP.DK.USD.A.YTL')
@@ -1803,6 +1823,7 @@ def gold_adjustment_records(records,prices,today):
              'gold_price_usd':price,'gross_gold_million_usd':gross,
              'passive_million_ounces':passive_ounces,'gold_liabilities_signed_million_usd':passive,
              'gold_swap_million_usd':swap,'net_gold_million_usd':net_gold}
+        if d in carried:row['gold_price_carried_from']=carried[d]
         level_audit.append(row)
         if previous:
             gold_change=net_gold-previous['net_gold_million_usd']
